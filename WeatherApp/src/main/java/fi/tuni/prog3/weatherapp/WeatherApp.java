@@ -1,5 +1,6 @@
 package fi.tuni.prog3.weatherapp;
 
+
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -8,6 +9,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -18,6 +20,8 @@ import javafx.stage.Stage;
  * JavaFX Weather Application.
  */
 public class WeatherApp extends Application {
+
+    private String searchLocation;
 
     @Override
     public void start(Stage stage) {
@@ -34,6 +38,10 @@ public class WeatherApp extends Application {
         BorderPane.setMargin(quitButton, new Insets(10, 10, 0, 10));
         root.setBottom(quitButton);
         BorderPane.setAlignment(quitButton, Pos.TOP_RIGHT);
+
+        // Adding location search bar to the top
+        var searchBar = getSearchBar();
+        root.setTop(searchBar);
 
         Scene scene = new Scene(root, 500, 700);
         stage.setScene(scene);
@@ -87,5 +95,19 @@ public class WeatherApp extends Application {
         });
 
         return button;
+    }
+
+    private TextField getSearchBar() {
+        TextField searchBar = new TextField();
+        searchBar.setPromptText("Search location");
+
+        searchBar.setOnAction((ActionEvent event) -> {
+            searchLocation = searchBar.getText();
+            System.out.println(searchLocation);
+            searchBar.clear();
+            searchBar.setPromptText("Search location");
+        });
+
+        return searchBar;
     }
 }
