@@ -14,6 +14,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 
@@ -53,12 +54,13 @@ public class WeatherApp extends Application {
         locationLabel = getLocationLabel();
         topGrid.add(locationLabel, 1, 0);
         
+        GetAPI api = new GetAPI();
+        System.out.println(api.lookUpLocation("London"));
          //tobe implemeted
          
         Scene scene = new Scene(root, 500, 600);
         stage.setScene(scene);
         stage.setTitle("WeatherApp");
-        stage.show();
     }
 
     public static void main(String[] args) {
@@ -116,24 +118,23 @@ public class WeatherApp extends Application {
 
         searchBar.setOnAction((ActionEvent event) -> {
             searchLocation = searchBar.getText();
-            locationLabel.setText(searchLocation);
+            locationLabel.setText(searchLocation.toUpperCase());
             searchBar.clear();
             searchBar.setPromptText("Search location");
         });
 
         return searchBar;
     }
+    
     private Label getLocationLabel() {
-        Label locationName = new Label("LocationLabel");
+        Label locationName = new Label("Name of a place you search for");
         locationName.setMaxWidth(200);
+        locationName.setFont(new Font("Serif", 18));
         return locationName;
     }
-    private void setLabelText(){
-        
-    }
+    
     private GridPane getTopGrid(){
         GridPane topGrid = new GridPane();
         return topGrid;
-        
     }
 }

@@ -1,13 +1,54 @@
-package fi.tuni.prog3;
+package fi.tuni.prog3.weatherapp;
 
-import fi.tuni.prog3.weatherapp.iAPI;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Scanner;
 
 public class GetAPI implements iAPI {
 
+    public GetAPI() {
+    }
+
     @Override
     public String lookUpLocation(String loc) {
-        // TODO 
-        throw new UnsupportedOperationException("Unimplemented method 'lookUpLocation'");
+      
+        String urlString = "http://api.openweathermap.org/geo/1.0/direct?q="
+                +loc+"&appid=1b79686a9c6afae4b46d3cba8e736d42";
+        try{
+            HttpURLConnection conn = GetApiResponse(urlString);
+            //lvl 200 Ok ,lvl400 bad request, forbidden etc,
+            //lvl 500 service/network problem
+            if(conn.getResponseCode() == 500){
+                return "Network/Service failure";
+            }
+            if(conn.getResponseCode() == 400){
+                return "Bad request. This should not happen";
+            }
+            StringBuilder resultJson = new StringBuilder();
+            Scanner scn = new Scanner(conn.getInputStream());
+            while(scn.hasNext()){
+                resultJson.append(scn.nextLine());
+            }
+            scn.close();
+            conn.disconnect();
+            JsonArray jsonArray = JsonParser.parseString(resultJson.toString())
+                    .getAsJsonArray();
+            System.out.println(jsonArray);
+            JsonObject jsonObject = jsonArray.get(0).getAsJsonObject();
+            JsonElement lat = jsonObject.get("lat");
+            JsonElement lon = jsonObject.get("lon");
+            System.out.println(lat); 
+            System.out.println(lon);
+            
+            return lat+":"+lon;
+        }catch(IOException e){   
+            throw new UnsupportedOperationException("Unimplemented method 'lookUpLocation'");
+        }
     }
 
     @Override
@@ -21,5 +62,16 @@ public class GetAPI implements iAPI {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getForecast'");
     }
-    
+    private static HttpURLConnection GetApiResponse(String urlString){
+        try{
+            URL url = new URL(urlString);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("GET");
+            conn.connect();
+            return conn;        
+        }catch(IOException e){
+            e.printStackTrace();
+            return null;
+        }
+    }
 }
