@@ -11,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -22,6 +23,7 @@ import javafx.stage.Stage;
 public class WeatherApp extends Application {
 
     private String searchLocation;
+    private Label locationLabel;
 
     @Override
     public void start(Stage stage) {
@@ -39,11 +41,21 @@ public class WeatherApp extends Application {
         root.setBottom(quitButton);
         BorderPane.setAlignment(quitButton, Pos.TOP_RIGHT);
 
-        // Adding location search bar to the top
+        //
+        var topGrid = getTopGrid();
+        root.setTop(topGrid);
+        
+        //Adding location search bar to the top
         var searchBar = getSearchBar();
-        root.setTop(searchBar);
-
-        Scene scene = new Scene(root, 500, 700);
+        topGrid.add(searchBar, 0, 0);
+        
+         //Adding location Label to the top
+        locationLabel = getLocationLabel();
+        topGrid.add(locationLabel, 1, 0);
+        
+         //tobe implemeted
+         
+        Scene scene = new Scene(root, 500, 600);
         stage.setScene(scene);
         stage.setTitle("WeatherApp");
         stage.show();
@@ -99,15 +111,29 @@ public class WeatherApp extends Application {
 
     private TextField getSearchBar() {
         TextField searchBar = new TextField();
+        searchBar.setMaxWidth(200);
         searchBar.setPromptText("Search location");
 
         searchBar.setOnAction((ActionEvent event) -> {
             searchLocation = searchBar.getText();
-            System.out.println(searchLocation);
+            locationLabel.setText(searchLocation);
             searchBar.clear();
             searchBar.setPromptText("Search location");
         });
 
         return searchBar;
+    }
+    private Label getLocationLabel() {
+        Label locationName = new Label("LocationLabel");
+        locationName.setMaxWidth(200);
+        return locationName;
+    }
+    private void setLabelText(){
+        
+    }
+    private GridPane getTopGrid(){
+        GridPane topGrid = new GridPane();
+        return topGrid;
+        
     }
 }
