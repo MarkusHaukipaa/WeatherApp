@@ -1,6 +1,8 @@
 package fi.tuni.prog3.weatherapp;
 
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -55,12 +57,15 @@ public class WeatherApp extends Application {
         topGrid.add(locationLabel, 1, 0);
         
         GetAPI api = new GetAPI();
-        System.out.println(api.lookUpLocation("London"));
-         //tobe implemeted
-         
+        String[] loc = api.lookUpLocation("London").split(":");
+        double lan = Double.parseDouble(loc[0]);
+        double lon = Double.parseDouble(loc[1]);
+        JsonObject weatherObject = JsonParser.parseString(api.getCurrentWeather(lan,lon)).getAsJsonObject();
+        System.out.println(weatherObject.get("main"));
         Scene scene = new Scene(root, 500, 600);
         stage.setScene(scene);
         stage.setTitle("WeatherApp");
+        stage.show();
     }
 
     public static void main(String[] args) {

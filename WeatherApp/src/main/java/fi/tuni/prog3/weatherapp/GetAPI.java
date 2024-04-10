@@ -46,15 +46,43 @@ public class GetAPI implements iAPI {
             System.out.println(lon);
             
             return lat+":"+lon;
-        }catch(IOException e){   
-            throw new UnsupportedOperationException("Unimplemented method 'lookUpLocation'");
+        }catch(IOException e){
+            e.getStackTrace();
+            return null;
         }
     }
 
     @Override
     public String getCurrentWeather(double lat, double lon) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getCurrentWeather'");
+        String urlString = "https://api.openweathermap.org/data/2.5/weather?"
+                + "lat=" +lat+ "&lon=" + lon 
+                + "&appid=1b79686a9c6afae4b46d3cba8e736d42";
+        try{
+            HttpURLConnection conn = GetApiResponse(urlString);
+            //lvl 200 Ok ,lvl400 bad request, forbidden etc,
+            //lvl 500 service/network problem
+            if(conn.getResponseCode() == 500){
+                return "Network/Service failure";
+            }
+            if(conn.getResponseCode() == 400){
+                return "Bad request. This should not happen";
+            }
+            StringBuilder resultJson = new StringBuilder();
+            Scanner scn = new Scanner(conn.getInputStream());
+            while(scn.hasNext()){
+                resultJson.append(scn.nextLine());
+            }
+            scn.close();
+            conn.disconnect();
+            JsonObject jsonObject = JsonParser.parseString(resultJson.toString())
+                    .getAsJsonObject();
+            JsonObject weather = (JsonObject) jsonObject.get("weather").getAsJsonArray().get(0);
+            
+ 
+            return weather.toString();
+        }catch(IOException e){   
+            throw new UnsupportedOperationException("Unimplemented method 'lookUpLocation'");
+        }
     }
 
     @Override
