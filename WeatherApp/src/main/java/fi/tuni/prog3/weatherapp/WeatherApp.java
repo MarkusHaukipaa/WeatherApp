@@ -12,6 +12,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -27,6 +29,7 @@ public class WeatherApp extends Application {
 
     private String searchLocation;
     private Label locationLabel;
+    private ImageView mainWeatherImage;
 
     @Override
     public void start(Stage stage) {
@@ -35,6 +38,7 @@ public class WeatherApp extends Application {
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(10, 10, 10, 10));
 
+        mainWeatherImage = getMainWeatherImage();
         //Adding HBox to the center of the BorderPane.
         root.setCenter(getCenterVBox());
 
@@ -58,10 +62,21 @@ public class WeatherApp extends Application {
         
         GetAPI api = new GetAPI();
         String[] loc = api.lookUpLocation("London").split(":");
-        double lan = Double.parseDouble(loc[0]);
+        double lat = Double.parseDouble(loc[0]);
         double lon = Double.parseDouble(loc[1]);
-        JsonObject weatherObject = JsonParser.parseString(api.getCurrentWeather(lan,lon)).getAsJsonObject();
-        System.out.println(weatherObject.get("main"));
+        
+        JsonObject weatherObject = JsonParser.
+                parseString(api.getCurrentWeather(lat,lon)).getAsJsonObject();
+        System.out.println(weatherObject.get("main"));//tester
+
+        String iconid = weatherObject.get("icon").toString();
+        //not implemented right
+        setMainWeatherImage(iconid.substring(1,iconid.length()-1));
+        
+        JsonObject forecastObject = JsonParser.
+                parseString(api.getForecast(lat,lon)).getAsJsonObject();
+        System.out.println(forecastObject.get("list"));//tester
+        
         Scene scene = new Scene(root, 500, 600);
         stage.setScene(scene);
         stage.setTitle("WeatherApp");
@@ -75,7 +90,7 @@ public class WeatherApp extends Application {
     private VBox getCenterVBox() {
         //Creating an HBox.
         VBox centerHBox = new VBox(10);
-
+        
         //Adding two VBox to the HBox.
         centerHBox.getChildren().addAll(getTopHBox(), getBottomHBox());
 
@@ -87,8 +102,8 @@ public class WeatherApp extends Application {
         HBox leftHBox = new HBox();
         leftHBox.setPrefHeight(330);
         leftHBox.setStyle("-fx-background-color: #8fc6fd;");
-
-        leftHBox.getChildren().add(new Label("Top Panel"));
+        
+        leftHBox.getChildren().addAll(new Label("Top Panel"),mainWeatherImage);
 
         return leftHBox;
     }
@@ -141,5 +156,20 @@ public class WeatherApp extends Application {
     private GridPane getTopGrid(){
         GridPane topGrid = new GridPane();
         return topGrid;
+    }
+    private ImageView getMainWeatherImage(){
+        mainWeatherImage = new ImageView();
+        
+        return mainWeatherImage;
+    }
+    private void setMainWeatherImage(String id){
+        String stringUrl = "https://openweathermap.org/img/wn/"
+                +id+ "@2x.png";
+        Image image = new Image(stringUrl);
+        
+        System.out.println(image.getHeight());
+        mainWeatherImage.setImage(image);
+        mainWeatherImage.setFitWidth(100);
+       
     }
 }

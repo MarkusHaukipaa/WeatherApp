@@ -87,8 +87,33 @@ public class GetAPI implements iAPI {
 
     @Override
     public String getForecast(double lat, double lon) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getForecast'");
+        //todo
+       String urlString = "https://api.openweathermap.org/data/2.5/forecast?lat="
+               + lat + "&lon=" + lon
+               +"&appid=1b79686a9c6afae4b46d3cba8e736d42";
+       System.out.println(urlString);
+        try{
+            HttpURLConnection conn = GetApiResponse(urlString);
+            //lvl 200 Ok ,lvl400 bad request, forbidden etc,
+            //lvl 500 service/network problem
+            if(conn.getResponseCode() == 500){
+                return "Network/Service failure";
+            }
+            if(conn.getResponseCode() == 400){
+                return "Bad request. This should not happen";
+            }
+            StringBuilder resultJson = new StringBuilder();
+            Scanner scn = new Scanner(conn.getInputStream());
+            while(scn.hasNext()){
+                resultJson.append(scn.nextLine());
+            }
+            scn.close();
+            conn.disconnect();
+            return resultJson.toString();
+            
+        }catch(IOException e){   
+            throw new UnsupportedOperationException("It is but badly implemented");
+        }
     }
     private static HttpURLConnection GetApiResponse(String urlString){
         try{
