@@ -1,6 +1,7 @@
 package fi.tuni.prog3.weatherapp;
 
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import javafx.application.Application;
@@ -30,7 +31,9 @@ public class WeatherApp extends Application {
     private String searchLocation;
     private Label locationLabel;
     private ImageView mainWeatherImage;
-
+    private JsonArray forecastInfo;
+    
+    
     @Override
     public void start(Stage stage) {
 
@@ -60,8 +63,18 @@ public class WeatherApp extends Application {
         locationLabel = getLocationLabel();
         topGrid.add(locationLabel, 1, 0);
         
+        Scene scene = new Scene(root, 500, 600);
+        stage.setScene(scene);
+        stage.setTitle("WeatherApp");
+        stage.show();
+    }
+
+    private void updateInfo(String locationName){
+        
+        //remove when done in private variable
         GetAPI api = new GetAPI();
-        String[] loc = api.lookUpLocation("London").split(":");
+        
+        String[] loc = api.lookUpLocation(locationName).split(":");
         double lat = Double.parseDouble(loc[0]);
         double lon = Double.parseDouble(loc[1]);
         
@@ -75,14 +88,10 @@ public class WeatherApp extends Application {
         
         JsonObject forecastObject = JsonParser.
                 parseString(api.getForecast(lat,lon)).getAsJsonObject();
-        System.out.println(forecastObject.get("list"));//tester
+        forecastInfo = forecastObject.get("list").getAsJsonArray();
         
-        Scene scene = new Scene(root, 500, 600);
-        stage.setScene(scene);
-        stage.setTitle("WeatherApp");
-        stage.show();
     }
-
+    
     public static void main(String[] args) {
         launch();
     }
@@ -139,6 +148,7 @@ public class WeatherApp extends Application {
         searchBar.setOnAction((ActionEvent event) -> {
             searchLocation = searchBar.getText();
             locationLabel.setText(searchLocation.toUpperCase());
+            updateInfo(searchLocation);
             searchBar.clear();
             searchBar.setPromptText("Search location");
         });
@@ -165,6 +175,7 @@ public class WeatherApp extends Application {
     private void setMainWeatherImage(String id){
         String stringUrl = "https://openweathermap.org/img/wn/"
                 +id+ "@2x.png";
+        
         Image image = new Image(stringUrl);
         
         System.out.println(image.getHeight());

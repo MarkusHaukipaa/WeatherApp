@@ -87,11 +87,11 @@ public class GetAPI implements iAPI {
 
     @Override
     public String getForecast(double lat, double lon) {
-        //todo
+        //Gets the 3 hour forecast
+        
        String urlString = "https://api.openweathermap.org/data/2.5/forecast?lat="
                + lat + "&lon=" + lon
                +"&appid=1b79686a9c6afae4b46d3cba8e736d42";
-       System.out.println(urlString);
         try{
             HttpURLConnection conn = GetApiResponse(urlString);
             //lvl 200 Ok ,lvl400 bad request, forbidden etc,
