@@ -36,6 +36,7 @@ public class WeatherApp extends Application {
     private ImageView mainWeatherImage;
     private Label weatherLabel;
     private ArrayList<ImageView> forecastImageArray = new ArrayList<>(); //Stores 8 forecast imagesSpots
+    private ArrayList<Label> forecastLabelArray = new ArrayList<>();
     private GridPane topBoxGrid;
     private GridPane bottomBoxGrid;
     
@@ -48,6 +49,7 @@ public class WeatherApp extends Application {
         root.setPadding(new Insets(10, 10, 10, 10));
         for(int i = 0; i <= 8; i++){
             forecastImageArray.add(getImageSpot());
+            forecastLabelArray.add(getForecastLabel());
         }
         weatherLabel = getWeatherLabel();
         mainWeatherImage = getImageSpot();
@@ -103,7 +105,6 @@ public class WeatherApp extends Application {
             String icon = forecastInfo.get(i).
                     getAsJsonObject().get("weather").getAsJsonArray().get(0)
                     .getAsJsonObject().get("icon").getAsString();
-            System.out.println(icon);
             setForecastImage(icon,i);
         }
         
@@ -147,6 +148,7 @@ public class WeatherApp extends Application {
         int i = 0; //indexing place
         for (ImageView imageSpot : forecastImageArray){
             bottomBoxGrid.add(imageSpot, i, 0);
+            bottomBoxGrid.add(forecastLabelArray.get(i), i, 1);
             i++;
         }
 
@@ -218,5 +220,10 @@ public class WeatherApp extends Application {
         weatherLabel = new Label("What kind of weather we get?");
         weatherLabel.setMaxWidth(100);
         return weatherLabel;
+    }
+    private Label getForecastLabel(){
+        Label forecastLabel = new Label("label of");
+        forecastLabel.setMaxWidth(50);
+        return forecastLabel;
     }
 }
