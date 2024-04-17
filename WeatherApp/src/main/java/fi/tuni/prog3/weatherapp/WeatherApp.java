@@ -2,8 +2,11 @@ package fi.tuni.prog3.weatherapp;
 
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.util.ArrayList;
+import java.util.Queue;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -31,7 +34,10 @@ public class WeatherApp extends Application {
     private String searchLocation;
     private Label locationLabel;
     private ImageView mainWeatherImage;
-    private JsonArray forecastInfo;
+    private Label weatherLabel;
+    private ArrayList<ImageView> forecastImageArray = new ArrayList<>(); //Stores 8 forecast imagesSpots
+    private GridPane topBoxGrid;
+    private GridPane bottomBoxGrid;
     
     
     @Override
@@ -40,8 +46,13 @@ public class WeatherApp extends Application {
         //Creating a new BorderPane.
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(10, 10, 10, 10));
-
-        mainWeatherImage = getMainWeatherImage();
+        for(int i = 0; i <= 8; i++){
+            forecastImageArray.add(getImageSpot());
+        }
+        weatherLabel = getWeatherLabel();
+        mainWeatherImage = getImageSpot();
+        topBoxGrid = getGrid();
+        bottomBoxGrid = getGrid();
         //Adding HBox to the center of the BorderPane.
         root.setCenter(getCenterVBox());
 
@@ -52,7 +63,7 @@ public class WeatherApp extends Application {
         BorderPane.setAlignment(quitButton, Pos.TOP_RIGHT);
 
         //
-        var topGrid = getTopGrid();
+        var topGrid = getGrid();
         root.setTop(topGrid);
         
         //Adding location search bar to the top
@@ -80,7 +91,6 @@ public class WeatherApp extends Application {
         
         JsonObject weatherObject = JsonParser.
                 parseString(api.getCurrentWeather(lat,lon)).getAsJsonObject();
-        System.out.println(weatherObject.get("main"));//tester
 
         String iconid = weatherObject.get("icon").toString();
         //not implemented right
@@ -88,7 +98,17 @@ public class WeatherApp extends Application {
         
         JsonObject forecastObject = JsonParser.
                 parseString(api.getForecast(lat,lon)).getAsJsonObject();
-        forecastInfo = forecastObject.get("list").getAsJsonArray();
+        JsonArray forecastInfo = forecastObject.get("list").getAsJsonArray();
+        for ( int i = 0; i < forecastImageArray.size();i++){
+            String icon = forecastInfo.get(i).
+                    getAsJsonObject().get("weather").getAsJsonArray().get(0)
+                    .getAsJsonObject().get("icon").getAsString();
+            System.out.println(icon);
+            setForecastImage(icon,i);
+        }
+        
+        
+        weatherLabel.setText(weatherObject.get("main").getAsString());
         
     }
     
@@ -111,8 +131,9 @@ public class WeatherApp extends Application {
         HBox leftHBox = new HBox();
         leftHBox.setPrefHeight(330);
         leftHBox.setStyle("-fx-background-color: #8fc6fd;");
-        
-        leftHBox.getChildren().addAll(new Label("Top Panel"),mainWeatherImage);
+        leftHBox.getChildren().addAll(new Label("Weather Now"), topBoxGrid);
+        topBoxGrid.add(mainWeatherImage, 0, 0);
+        topBoxGrid.add(weatherLabel, 0, 1);
 
         return leftHBox;
     }
@@ -122,8 +143,12 @@ public class WeatherApp extends Application {
         HBox rightHBox = new HBox();
         rightHBox.setPrefHeight(330);
         rightHBox.setStyle("-fx-background-color: #b1c2d4;");
-
-        rightHBox.getChildren().add(new Label("Bottom Panel"));
+        rightHBox.getChildren().addAll(new Label("3-hour Forecast"), bottomBoxGrid);
+        int i = 0; //indexing place
+        for (ImageView imageSpot : forecastImageArray){
+            bottomBoxGrid.add(imageSpot, i, 0);
+            i++;
+        }
 
         return rightHBox;
     }
@@ -163,14 +188,12 @@ public class WeatherApp extends Application {
         return locationName;
     }
     
-    private GridPane getTopGrid(){
-        GridPane topGrid = new GridPane();
-        return topGrid;
+    private GridPane getGrid(){
+        GridPane Grid = new GridPane();
+        return Grid;
     }
-    private ImageView getMainWeatherImage(){
-        mainWeatherImage = new ImageView();
-        
-        return mainWeatherImage;
+    private ImageView getImageSpot(){
+        return new ImageView();
     }
     private void setMainWeatherImage(String id){
         String stringUrl = "https://openweathermap.org/img/wn/"
@@ -182,5 +205,18 @@ public class WeatherApp extends Application {
         mainWeatherImage.setImage(image);
         mainWeatherImage.setFitWidth(100);
        
+    }
+    private void setForecastImage(String id,int i){
+        String stringUrl = "https://openweathermap.org/img/wn/"
+                +id+ "@2x.png";
+        
+        Image image = new Image(stringUrl);
+        forecastImageArray.get(i).setImage(image);
+        forecastImageArray.get(i).setFitWidth(50);
+    }
+    private Label getWeatherLabel(){
+        weatherLabel = new Label("What kind of weather we get?");
+        weatherLabel.setMaxWidth(100);
+        return weatherLabel;
     }
 }
