@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+    xmlns:fx="http://javafx.com/fxml"
+    fx:controller="fi.tuni.prog3.weatherapp.AppController">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10" />
+    </padding>
+    <center>
+        <VBox spacing="10">
+            <children>
+                <HBox prefHeight="330" style="-fx-background-color: #8fc6fd;">
+                    <children>
+                        <Label text="Top Panel" />
+                    </children>
+                </HBox>
+                <HBox prefHeight="330" style="-fx-background-color: #b1c2d4;">
+                    <children>
+                        <Label text="Bottom Panel" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+    <bottom>
+        <Button text="Quit" onAction="#quitApplication" BorderPane.alignment="TOP_RIGHT" />
+    </bottom>
+</BorderPane>
