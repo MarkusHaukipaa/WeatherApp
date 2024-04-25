@@ -11,7 +11,10 @@ import java.util.Scanner;
 
 public class GetAPI implements iAPI {
 
-    public GetAPI() {
+    private int tempCelsius;
+
+    public int getTemperature() {
+        return tempCelsius;
     }
 
     @Override
@@ -38,19 +41,27 @@ public class GetAPI implements iAPI {
             conn.disconnect();
             JsonArray jsonArray = JsonParser.parseString(resultJson.toString())
                     .getAsJsonArray();
+
+            if (jsonArray.size() == 0) {
+                return null;
+            }
             System.out.println(jsonArray);
             JsonObject jsonObject = jsonArray.get(0).getAsJsonObject();
+
+            JsonElement city = jsonObject.get("name");
             JsonElement lat = jsonObject.get("lat");
             JsonElement lon = jsonObject.get("lon");
+            
             System.out.println(lat); 
             System.out.println(lon);
             
-            return lat+":"+lon;
+            return city + ":" + lat + ":" + lon;
         }catch(IOException e){
             e.getStackTrace();
             return null;
         }
     }
+
 
     @Override
     public String getCurrentWeather(double lat, double lon) {
@@ -76,10 +87,23 @@ public class GetAPI implements iAPI {
             conn.disconnect();
             JsonObject jsonObject = JsonParser.parseString(resultJson.toString())
                     .getAsJsonObject();
+
+            System.out.println(jsonObject);
+
             JsonObject weather = (JsonObject) jsonObject.get("weather").getAsJsonArray().get(0);
-            
- 
+            JsonObject main = jsonObject.get("main").getAsJsonObject();
+            double temp = main.get("temp").getAsDouble();
+
+            // Convert tmeperature to celsius and store it to private variable
+            temp = temp - 273.15;
+
+            tempCelsius = (int) temp;
+
+            System.out.println(weather);
+            System.out.println(tempCelsius);
+
             return weather.toString();
+
         }catch(IOException e){   
             throw new UnsupportedOperationException("Unimplemented method 'lookUpLocation'");
         }
