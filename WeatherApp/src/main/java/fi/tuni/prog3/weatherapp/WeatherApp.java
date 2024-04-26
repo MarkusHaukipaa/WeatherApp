@@ -3,7 +3,7 @@ package fi.tuni.prog3.weatherapp;
 import java.io.IOException;
 import java.util.ArrayList;
 
-import javax.swing.text.html.ImageView;
+import javafx.scene.image.ImageView;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -24,6 +24,7 @@ public class WeatherApp extends Application {
     
     private GetAPI api = new GetAPI();
 
+    private JsonArray forecastInfo;
     private String cityName;
     private double latitude;
     private double longitude;
@@ -41,8 +42,16 @@ public class WeatherApp extends Application {
     public String getIconID() {
         return iconID;
     }
+
+    public ArrayList<ImageView> getImageArray() {
+        return forecastImageArray;
+    }
     
-    // Initialize App stage
+    public JsonArray getforecastInfo(){
+        return forecastInfo;
+    }
+
+    // Initialize App 
     @Override
     public void start(Stage stage) throws IOException {
 
@@ -83,22 +92,16 @@ public class WeatherApp extends Application {
 
         String id = weatherObject.get("icon").toString();
         
-        iconID = id.substring(1, id.length()-1);
+        iconID = id.substring(1, id.length() - 1);
             
     }
 
     public void updateForecast() {
+
         JsonObject forecastObject = JsonParser.
                 parseString(api.getForecast(latitude,longitude)).getAsJsonObject();
 
-        JsonArray forecastInfo = forecastObject.get("list").getAsJsonArray();
-
-        for ( int i = 0; i < forecastImageArray.size();i++){
-            String icon = forecastInfo.get(i).
-                    getAsJsonObject().get("weather").getAsJsonArray().get(0)
-                    .getAsJsonObject().get("icon").getAsString();
-        }
+        forecastInfo = forecastObject.get("list").getAsJsonArray();
+        
     }
-
-    
 }

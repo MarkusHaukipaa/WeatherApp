@@ -23,6 +23,7 @@ public class GetAPI implements iAPI {
     @Override
     public String lookUpLocation(String loc) {
       
+        // Encode location string to handle possible dieresis
         try {
             loc = URLEncoder.encode(loc, StandardCharsets.UTF_8.toString());
 
@@ -50,6 +51,7 @@ public class GetAPI implements iAPI {
 
             if (jsonArray.size() == 0) {
                 return null;
+
             }
             System.out.println(jsonArray);
             JsonObject jsonObject = jsonArray.get(0).getAsJsonObject();
@@ -71,6 +73,7 @@ public class GetAPI implements iAPI {
 
     @Override
     public String getCurrentWeather(double lat, double lon) {
+
         String urlString = "https://api.openweathermap.org/data/2.5/weather?"
                 + "lat=" +lat+ "&lon=" + lon 
                 + "&appid=1b79686a9c6afae4b46d3cba8e736d42";
@@ -89,6 +92,7 @@ public class GetAPI implements iAPI {
             conn.disconnect();
             JsonObject jsonObject = JsonParser.parseString(resultJson.toString())
                     .getAsJsonObject();
+
 
             System.out.println(jsonObject);
 
@@ -113,8 +117,8 @@ public class GetAPI implements iAPI {
 
     @Override
     public String getForecast(double lat, double lon) {
-        //Gets the 3 hour forecast
-        
+
+        // Gets the 5 day forecast
        String urlString = "https://api.openweathermap.org/data/2.5/forecast?lat="
                + lat + "&lon=" + lon
                +"&appid=1b79686a9c6afae4b46d3cba8e736d42";
@@ -135,7 +139,7 @@ public class GetAPI implements iAPI {
             return resultJson.toString();
             
         }catch(IOException e){   
-            throw new UnsupportedOperationException("It is but badly implemented");
+            throw new UnsupportedOperationException();
         }
     }
 
@@ -163,7 +167,8 @@ public class GetAPI implements iAPI {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
             conn.connect();
-            return conn;        
+            return conn;       
+
         }catch(IOException e){
             e.printStackTrace();
             return null;
