@@ -15,10 +15,21 @@ import java.util.Scanner;
 public class GetAPI implements iAPI {
 
     private int tempCelsius;
+    private int minTempCelsius;
+    private int maxTempCelsius;
 
-    public int getTemperature() {
+    public int getCurrentTemp() {
         return tempCelsius;
     }
+
+    public int getMinTemp() {
+        return minTempCelsius;
+    }
+
+    public int getMaxTemp() {
+        return maxTempCelsius;
+    }
+
 
     @Override
     public String lookUpLocation(String loc) {
@@ -93,20 +104,24 @@ public class GetAPI implements iAPI {
             JsonObject jsonObject = JsonParser.parseString(resultJson.toString())
                     .getAsJsonObject();
 
-
             System.out.println(jsonObject);
 
             JsonObject weather = (JsonObject) jsonObject.get("weather").getAsJsonArray().get(0);
             JsonObject main = jsonObject.get("main").getAsJsonObject();
             double temp = main.get("temp").getAsDouble();
+            double minTemp = main.get("temp_min").getAsDouble();
+            double maxTemp = main.get("temp_max").getAsDouble();
 
-            // Convert tmeperature to celsius and store it to private variable
+            // Convert tmeperatures to celsius and store them to private variables
             temp = temp - 273.15;
+            minTemp = minTemp - 273.15;
+            maxTemp = maxTemp - 273.15;
 
             tempCelsius = (int) temp;
+            minTempCelsius = (int) minTemp;
+            maxTempCelsius = (int) maxTemp;
 
             System.out.println(weather);
-            System.out.println(tempCelsius);
 
             return weather.toString();
 

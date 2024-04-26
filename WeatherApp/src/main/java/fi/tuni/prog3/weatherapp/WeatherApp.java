@@ -28,12 +28,21 @@ public class WeatherApp extends Application {
     private String cityName;
     private double latitude;
     private double longitude;
+    private String weatherDescription;
 
     private ArrayList<ImageView> forecastImageArray = new ArrayList<>();
     private String iconID;
 
-    public int getTemperature() {
-        return api.getTemperature();
+    public int getCurrentTemp() {
+        return api.getCurrentTemp();
+    }
+
+    public int getMinTemp() {
+        return api.getMinTemp();
+    }
+
+    public int getMaxTemp() {
+        return api.getMaxTemp();
     }
 
     public String getCityName() {
@@ -47,8 +56,13 @@ public class WeatherApp extends Application {
         return forecastImageArray;
     }
     
-    public JsonArray getforecastInfo(){
+    public JsonArray getforecastInfo() {
         return forecastInfo;
+    }
+
+    public String getWeatherDescription() {
+        formatString();
+        return weatherDescription;
     }
 
     // Initialize App 
@@ -93,6 +107,8 @@ public class WeatherApp extends Application {
         String id = weatherObject.get("icon").toString();
         
         iconID = id.substring(1, id.length() - 1);
+        weatherDescription = weatherObject.get("description").toString().replace("\"", "");
+        
             
     }
 
@@ -103,5 +119,17 @@ public class WeatherApp extends Application {
 
         forecastInfo = forecastObject.get("list").getAsJsonArray();
         
+    }
+
+    // Capitalize the first letters of weather string
+    private void formatString() {
+        String[] words = weatherDescription.split(" ");
+        StringBuilder sb = new StringBuilder();
+
+        for (String word : words) {
+            String cap = word.substring(0,1).toUpperCase() + word.substring(1);
+            sb.append(cap + " ");
+        }
+        weatherDescription = sb.toString().trim();
     }
 }

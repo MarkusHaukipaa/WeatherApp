@@ -23,6 +23,15 @@ public class AppController {
     private int temperature;
     
     @FXML
+    private Label minTempLabel;
+
+    @FXML
+    private Label maxTempLabel;
+
+    @FXML
+    private Label weatherLabel;
+
+    @FXML
     private Label locationLabel;
 
     @FXML
@@ -79,14 +88,22 @@ public class AppController {
         weatherApp.updateInfo(searchLocation);
 
         String name = weatherApp.getCityName();
+        String weatherDesc = weatherApp.getWeatherDescription();
 
         if (name!= null) {
+
+            searchBar.clear();
             locationLabel.setText(name);
-            currentWeatherLabel.setText("Current Weather");
-            temperature = weatherApp.getTemperature();
-            temperatureLabel.setText(Integer.toString(temperature) + "°C");
-            setMainWeatherImage(weatherApp.getIconID());
-            forecastLabel.setText("5 Day Forecast");
+            temperature = weatherApp.getCurrentTemp();
+            temperatureLabel.setText(Integer.toString(temperature) + "°C" );
+            currentWeatherLabel.setText("Current Weather:");
+            minTempLabel.setText("Min: " + Integer.toString(weatherApp.getMinTemp()) + "°C");
+            maxTempLabel.setText("Max: " + Integer.toString(weatherApp.getMaxTemp()) + "°C");
+            weatherLabel.setText(weatherDesc);
+            forecastLabel.setText("24h Forecast");
+            
+            
+            setMainWeatherImage(weatherApp.getIconID());         
             weatherApp.updateForecast();
             updateImages();
         }
@@ -98,7 +115,6 @@ public class AppController {
                 +id+ "@2x.png";
         
         Image image = new Image(stringUrl.toString());
-        
         
         mainWeatherImage.setImage(image);
         mainWeatherImage.setFitWidth(150);
