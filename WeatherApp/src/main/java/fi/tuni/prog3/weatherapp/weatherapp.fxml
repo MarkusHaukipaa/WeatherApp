@@ -34,7 +34,7 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                            <TextField fx:id="searchBar" alignment="CENTER" maxHeight="40" minHeight="18.0" onAction="#search" prefHeight="40.0" prefWidth="192.0" promptText="Search" style="-fx-font-size: 20;" GridPane.columnIndex="2" />
+                            <TextField fx:id="searchBar" alignment="CENTER" maxHeight="40" minHeight="18.0" onAction="#search" prefHeight="40.0" prefWidth="192.0" promptText="Enter location..." style="-fx-font-size: 20;" GridPane.columnIndex="2" />
                         <Button mnemonicParsing="false" prefHeight="38.0" prefWidth="369.0" text="Button" GridPane.columnIndex="3" />
                      </children>
                   </GridPane>
@@ -81,8 +81,8 @@
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <ImageView fx:id="mainWeatherImage" fitHeight="150.0" fitWidth="129.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" />
-                        <Label fx:id="temperatureLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="79.0" prefWidth="100.0" GridPane.columnIndex="2">
+                        <ImageView fx:id="mainWeatherImage" fitHeight="150.0" fitWidth="157.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" />
+                        <Label fx:id="temperatureLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="79.0" prefWidth="166.0" GridPane.columnIndex="2">
                            <font>
                               <Font size="48.0" />
                            </font>

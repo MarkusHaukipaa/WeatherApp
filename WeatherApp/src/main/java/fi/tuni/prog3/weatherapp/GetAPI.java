@@ -5,8 +5,11 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class GetAPI implements iAPI {
@@ -20,20 +23,23 @@ public class GetAPI implements iAPI {
     @Override
     public String lookUpLocation(String loc) {
       
+        try {
+            loc = URLEncoder.encode(loc, StandardCharsets.UTF_8.toString());
+
+        } catch(UnsupportedEncodingException e) {
+            e.printStackTrace();
+        }
+
         String urlString = "http://api.openweathermap.org/geo/1.0/direct?q="
                 +loc+"&appid=1b79686a9c6afae4b46d3cba8e736d42";
         try{
             HttpURLConnection conn = GetApiResponse(urlString);
-            //lvl 200 Ok ,lvl400 bad request, forbidden etc,
-            //lvl 500 service/network problem
-            if(conn.getResponseCode() == 500){
-                return "Network/Service failure";
+            if (handleResponse(conn) == true) {
+                return null;
             }
-            if(conn.getResponseCode() == 400){
-                return "Bad request. This should not happen";
-            }
+
             StringBuilder resultJson = new StringBuilder();
-            Scanner scn = new Scanner(conn.getInputStream());
+            Scanner scn = new Scanner(conn.getInputStream(), "UTF-8");
             while(scn.hasNext()){
                 resultJson.append(scn.nextLine());
             }
@@ -70,16 +76,12 @@ public class GetAPI implements iAPI {
                 + "&appid=1b79686a9c6afae4b46d3cba8e736d42";
         try{
             HttpURLConnection conn = GetApiResponse(urlString);
-            //lvl 200 Ok ,lvl400 bad request, forbidden etc,
-            //lvl 500 service/network problem
-            if(conn.getResponseCode() == 500){
-                return "Network/Service failure";
+            if (handleResponse(conn) == true) {
+                return null;
             }
-            if(conn.getResponseCode() == 400){
-                return "Bad request. This should not happen";
-            }
+
             StringBuilder resultJson = new StringBuilder();
-            Scanner scn = new Scanner(conn.getInputStream());
+            Scanner scn = new Scanner(conn.getInputStream(), "UTF-8");
             while(scn.hasNext()){
                 resultJson.append(scn.nextLine());
             }
@@ -118,16 +120,13 @@ public class GetAPI implements iAPI {
                +"&appid=1b79686a9c6afae4b46d3cba8e736d42";
         try{
             HttpURLConnection conn = GetApiResponse(urlString);
-            //lvl 200 Ok ,lvl400 bad request, forbidden etc,
-            //lvl 500 service/network problem
-            if(conn.getResponseCode() == 500){
-                return "Network/Service failure";
+            
+            if (handleResponse(conn) == true) {
+                return null;
             }
-            if(conn.getResponseCode() == 400){
-                return "Bad request. This should not happen";
-            }
+
             StringBuilder resultJson = new StringBuilder();
-            Scanner scn = new Scanner(conn.getInputStream());
+            Scanner scn = new Scanner(conn.getInputStream(), "UTF-8");
             while(scn.hasNext()){
                 resultJson.append(scn.nextLine());
             }
@@ -139,6 +138,25 @@ public class GetAPI implements iAPI {
             throw new UnsupportedOperationException("It is but badly implemented");
         }
     }
+
+    private static boolean handleResponse(HttpURLConnection connection) {
+        try {
+            int responseCode = connection.getResponseCode();
+            // lvl 200 OK , lvl400 bad request, forbidden etc,
+            // lvl 500 indicates network/service problems
+            if (responseCode == 500) {
+                System.out.println("Network/Service failure");
+                return true;
+            } else if (responseCode == 400) {
+                System.out.println("Bad request. This should not happen");
+                return true;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
     private static HttpURLConnection GetApiResponse(String urlString){
         try{
             URL url = new URL(urlString);
@@ -151,4 +169,6 @@ public class GetAPI implements iAPI {
             return null;
         }
     }
+
+
 }

@@ -101,15 +101,4 @@ public class WeatherApp extends Application {
     }
 
     
-
-    
-
-
-
-
-   
-    
-
-
-    
 }
