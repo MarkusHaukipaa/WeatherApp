@@ -24,8 +24,6 @@ import javax.swing.ImageIcon;
 public class AppController {
 
     private WeatherApp weatherApp = new WeatherApp();
-
-    private ArrayList <Label> forecastLabelArray = new ArrayList<>();
     private String searchLocation;
     private int temperature;
     
@@ -122,21 +120,17 @@ public class AppController {
         Image image  = new Image (getClass().getResourceAsStream(id + ".png"));
         
         mainWeatherImage.setImage(image);
-        mainWeatherImage.setFitWidth(150);
-        mainWeatherImage.setFitHeight(120);
-        
+        mainWeatherImage.setFitWidth(100);
+        mainWeatherImage.setFitHeight(100);
     }
 
     private void updateImages() {
 
         JsonArray forecastInfo = weatherApp.getforecastInfo();
-        ArrayList<ImageView> forecastImageArray = weatherApp.getImageArray();
-
-        for ( int i = 0; i < forecastImageArray.size();i++){
+        for ( int i = 0; i < 5; i++){
             String icon = forecastInfo.get(i).
                     getAsJsonObject().get("weather").getAsJsonArray().get(0)
                     .getAsJsonObject().get("icon").getAsString();
-
             setForecastImage(icon, i);
             System.out.println(icon);
         }
@@ -145,11 +139,8 @@ public class AppController {
 
     @FXML
     private void setForecastImage(String id, int i) {
-        String stringUrl = "https://openweathermap.org/img/wn/"
-                +id+ "@2x.png";
         
-        Image image = new Image(stringUrl);
-
+        Image image  = new Image (getClass().getResourceAsStream(id + ".png"));
         switch (i) {
             case 0:
             forecastImage1.setImage(image);
