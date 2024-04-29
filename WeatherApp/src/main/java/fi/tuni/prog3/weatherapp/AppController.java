@@ -134,9 +134,11 @@ public class AppController {
             String label = forecastInfo.get(i).
                     getAsJsonObject().get("weather").getAsJsonArray().get(0)
                     .getAsJsonObject().get("main").getAsString();
+            String time = forecastInfo.get(i).
+                    getAsJsonObject().get("dt_txt").getAsString().substring(11,16);
             setForecastImage(icon, i);
             setForecastLabel(label,i);
-            System.out.println(icon);
+            setForecastTime(time, i);
         }
 
     }
@@ -197,4 +199,5 @@ public class AppController {
         }
 
     }
+    
 }
