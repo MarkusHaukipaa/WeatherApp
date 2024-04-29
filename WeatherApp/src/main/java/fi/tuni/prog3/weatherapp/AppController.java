@@ -5,6 +5,11 @@ import javafx.scene.image.ImageView;
 import java.util.ArrayList;
 
 import com.google.gson.JsonArray;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.net.URL;
+
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -13,6 +18,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
+import javax.imageio.ImageIO;
+import javax.swing.ImageIcon;
 
 public class AppController {
 
@@ -111,15 +118,13 @@ public class AppController {
 
     @FXML
     private void setMainWeatherImage(String id){
-        String stringUrl = "https://openweathermap.org/img/wn/"
-                +id+ "@2x.png";
         
-        Image image = new Image(stringUrl.toString());
+        Image image  = new Image (getClass().getResourceAsStream(id + ".png"));
         
         mainWeatherImage.setImage(image);
         mainWeatherImage.setFitWidth(150);
         mainWeatherImage.setFitHeight(120);
-
+        
     }
 
     private void updateImages() {

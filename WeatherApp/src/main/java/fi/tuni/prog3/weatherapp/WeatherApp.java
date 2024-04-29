@@ -70,6 +70,8 @@ public class WeatherApp extends Application {
     public void start(Stage stage) throws IOException {
 
         FXMLLoader fxmlLoader = new FXMLLoader(WeatherApp.class.getResource("weatherapp.fxml"));
+        System.out.println("lld"
+                + "");
         Scene scene = new Scene(fxmlLoader.load(), 500, 600);
         AppController controller = (AppController) fxmlLoader.getController();
         stage.setScene(scene);
