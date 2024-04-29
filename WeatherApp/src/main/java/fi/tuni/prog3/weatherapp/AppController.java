@@ -87,24 +87,16 @@ public class AppController {
         searchLocation = searchBar.getText().toLowerCase();
         weatherApp.updateInfo(searchLocation);
 
-        String name = weatherApp.getCityName();
+        String cityName = weatherApp.getCityName();
         String weatherDesc = weatherApp.getWeatherDescription();
 
-        if (name!= null) {
-
+        if (cityName!= null) {
             searchBar.clear();
-            locationLabel.setText(name);
             temperature = weatherApp.getCurrentTemp();
-            temperatureLabel.setText(Integer.toString(temperature) + "°C" );
-            currentWeatherLabel.setText("Current Weather:");
-            minTempLabel.setText("Min: " + Integer.toString(weatherApp.getMinTemp()) + "°C");
-            maxTempLabel.setText("Max: " + Integer.toString(weatherApp.getMaxTemp()) + "°C");
-            weatherLabel.setText(weatherDesc);
-            forecastLabel.setText("24h Forecast");
-            
+            setLabels(cityName, weatherDesc, temperature); 
+            weatherApp.updateForecast();
             
             setMainWeatherImage(weatherApp.getIconID());         
-            weatherApp.updateForecast();
             updateImages();
         }
     }
@@ -168,5 +160,20 @@ public class AppController {
             break;
         }
 
+    }
+
+    private void setLabels(String cityName, String weatherDesc, int temperature) {
+
+        locationLabel.setText(cityName);
+        currentWeatherLabel.setText("Current Weather:");
+        
+        weatherLabel.setText(weatherDesc);
+        // Temperature labels
+        temperatureLabel.setText(Integer.toString(temperature) + "°C" );
+        minTempLabel.setText("Min: " + Integer.toString(weatherApp.getMinTemp()) + "°C");
+        maxTempLabel.setText("Max: " + Integer.toString(weatherApp.getMaxTemp()) + "°C");
+
+        // Forecast labels 
+        forecastLabel.setText("24h Forecast");
     }
 }
