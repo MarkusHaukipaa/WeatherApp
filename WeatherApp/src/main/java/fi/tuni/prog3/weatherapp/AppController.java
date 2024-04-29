@@ -131,7 +131,11 @@ public class AppController {
             String icon = forecastInfo.get(i).
                     getAsJsonObject().get("weather").getAsJsonArray().get(0)
                     .getAsJsonObject().get("icon").getAsString();
+            String label = forecastInfo.get(i).
+                    getAsJsonObject().get("weather").getAsJsonArray().get(0)
+                    .getAsJsonObject().get("main").getAsString();
             setForecastImage(icon, i);
+            setForecastLabel(label,i);
             System.out.println(icon);
         }
 
@@ -161,6 +165,34 @@ public class AppController {
 
             case 4:
             forecastImage5.setImage(image);
+            break;
+        }
+
+    }
+     @FXML
+    private void setForecastLabel(String lbl, int i) {
+        
+        
+        switch (i) {
+            case 0:
+            forecastLabel1.setText(lbl);
+            
+            break;
+
+            case 1:
+            forecastLabel2.setText(lbl);
+            break;
+
+            case 2:
+            forecastLabel3.setText(lbl);
+            break;
+
+            case 3:
+            forecastLabel4.setText(lbl);
+            break;
+
+            case 4:
+            forecastLabel5.setText(lbl);
             break;
         }
 
