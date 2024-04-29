@@ -86,6 +86,21 @@ public class AppController {
 
     @FXML
     private Label forecastLabel5;
+    
+    @FXML
+    private Label forecastTime1;
+
+    @FXML
+    private Label forecastTime2;
+
+    @FXML
+    private Label forecastTime3;
+
+    @FXML
+    private Label forecastTime4;
+
+    @FXML
+    private Label forecastTime5;
 
     @FXML
     private void search(ActionEvent event) {    
@@ -199,5 +214,32 @@ public class AppController {
         }
 
     }
-    
+     @FXML
+    private void setForecastTime(String time, int i) {
+        
+        //change labels  
+        switch (i) {
+            case 0:
+            forecastTime1.setText(time);
+            
+            break;
+
+            case 1:
+            forecastTime2.setText(time);
+            break;
+
+            case 2:
+            forecastTime3.setText(time);
+            break;
+
+            case 3:
+            forecastTime4.setText(time);
+            break;
+
+            case 4:
+            forecastTime5.setText(time);
+            break;
+        }
+
+    }
 }
