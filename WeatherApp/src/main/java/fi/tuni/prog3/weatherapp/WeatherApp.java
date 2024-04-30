@@ -8,6 +8,8 @@ import javafx.scene.image.ImageView;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -29,6 +31,7 @@ public class WeatherApp extends Application {
     private double latitude;
     private double longitude;
     private String weatherDescription;
+    private String dataToSave = "Something";
 
     private ArrayList<ImageView> forecastImageArray = new ArrayList<>();
     private String iconID;
@@ -68,13 +71,12 @@ public class WeatherApp extends Application {
     public void start(Stage stage) throws IOException {
 
         FXMLLoader fxmlLoader = new FXMLLoader(WeatherApp.class.getResource("weatherapp.fxml"));
-        System.out.println("lld"
-                + "");
         Scene scene = new Scene(fxmlLoader.load(), 500, 600);
         AppController controller = (AppController) fxmlLoader.getController();
         stage.setScene(scene);
         stage.setTitle("WeatherApp");
         stage.setResizable(false);
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {saveToFile();}));
         stage.show();
 
     }
@@ -120,7 +122,18 @@ public class WeatherApp extends Application {
         forecastInfo = forecastObject.get("list").getAsJsonArray();
         
     }
-
+    
+    private void saveToFile(){
+        try(BufferedWriter writer = new BufferedWriter(new FileWriter
+        ((getClass().getResourceAsStream("MemoryData.txt")).toString()))){
+            writer.write("something to wWrire");
+            System.out.println("Data saved to file successfully.");
+            writer.close();
+        } catch (IOException e) {
+            System.out.println("An error occurred while saving data to file.");
+            e.printStackTrace();
+        }
+    }
     // Capitalize the first letters of weather string
     private void formatString() {
         String[] words = weatherDescription.split(" ");
