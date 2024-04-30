@@ -103,6 +103,36 @@ public class AppController {
     private Label forecastTime5;
     
     @FXML
+    private Label minTemp1;
+
+    @FXML
+    private Label minTemp2;
+
+    @FXML
+    private Label minTemp3;
+
+    @FXML
+    private Label minTemp4;
+
+    @FXML
+    private Label minTemp5;
+    
+    @FXML
+    private Label maxTemp1;
+
+    @FXML
+    private Label maxTemp2;
+
+    @FXML
+    private Label maxTemp3;
+
+    @FXML
+    private Label maxTemp4;
+
+    @FXML
+    private Label maxTemp5;
+    
+    @FXML
     private ImageView mainWeatherWind;
 
     @FXML
@@ -169,9 +199,17 @@ public class AppController {
                     .getAsJsonObject().get("main").getAsString();
             String time = forecastInfo.get(i).
                     getAsJsonObject().get("dt_txt").getAsString().substring(11,16);
+            
+            int tempMax = (int) (forecastInfo.get(i).
+                    getAsJsonObject().get("main").getAsJsonObject().get("temp_max").getAsDouble()-273.15);
+            
+            int tempMin = (int) (forecastInfo.get(i).
+                    getAsJsonObject().get("main").getAsJsonObject().get("temp_min").getAsDouble()-273.15);
+            
             setForecastImage(icon, i);
             setForecastLabel(label,i);
             setForecastTime(time, i);
+            setForecastTemp(tempMin,tempMax, i);
         }
 
     }
@@ -256,6 +294,45 @@ public class AppController {
 
             case 4:
             forecastTime5.setText(time);
+            break;
+        }
+
+    }
+      @FXML
+    private void setForecastTemp(int tempMin, int tempMax,int i) {
+        
+        System.out.println(tempMin);
+        //change labels  
+        switch (i) {
+            case 0:
+            minTemp1.setText("Min: " + tempMin +"°C");
+            maxTemp1.setText("Max: " + tempMax +"°C");
+            break;
+
+            case 1:
+                
+            minTemp2.setText("Min: " + tempMin +"°C");
+            maxTemp2.setText("Max: " + tempMax +"°C");
+
+            break;
+
+            case 2:
+            minTemp3.setText("Min: " + tempMin +"°C");
+            maxTemp3.setText("Max: " + tempMax +"°C");
+
+            break;
+
+            case 3:
+            minTemp4.setText("Min: " + tempMin +"°C");
+            maxTemp4.setText("Max: " + tempMax +"°C");
+
+            
+            break;
+
+            case 4:
+            minTemp5.setText("Min: " + tempMin +"°C");
+            maxTemp5.setText("Max: " + tempMax +"°C");
+
             break;
         }
 
