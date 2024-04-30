@@ -6,7 +6,11 @@ import java.util.ArrayList;
 
 import com.google.gson.JsonArray;
 import java.awt.image.BufferedImage;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
 
@@ -23,6 +27,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
+
 
 public class AppController {
 
@@ -147,6 +152,7 @@ public class AppController {
     private MenuButton favouriteList;
     
     @FXML
+    
     private void search(ActionEvent event) {
         searchLocation = searchBar.getText().toLowerCase();
         
@@ -219,7 +225,6 @@ public class AppController {
         menuItem.setOnAction(event -> {searchFavorite(menuLocation);});
         favouriteList.getItems().add(menuItem);
         favorites.add(menuLocation);
-        
     }
   
     @FXML
@@ -390,5 +395,57 @@ public class AppController {
             break;
         }
 
+    }
+    public void saveToFile(){
+        favorites.add(currentCity);
+        
+        if(favorites.size()==1 && currentCity == null){
+            return;
+        }
+        
+        String data = favorites.toString().
+                substring(1,favorites.toString().length()-1);
+        try(BufferedWriter writer 
+                = new BufferedWriter(new FileWriter("MemoryData.txt"))){
+            
+            writer.write(data);
+            System.out.println("Data saved to file successfully.");
+            writer.close();
+            
+        } catch (IOException e) {
+            System.out.println("An error occurred while saving data to file.");
+        }
+    }
+    public void downloadState(){
+        String data = readFromFile();
+        if(data == null){
+            return;
+        }
+        String[] memo = data.split(", ");
+        searchFavorite(memo[memo.length-1]);
+        for(int i = 0; i < memo.length-1;i++){
+            String place = memo[i];
+             System.out.println(place);
+            MenuItem menuItem = new MenuItem(place);
+            menuItem.setOnAction(event -> {searchFavorite(place);});
+            favouriteList.getItems().add(menuItem);
+            favorites.add(memo[i]);
+        }
+    }
+    private String readFromFile(){
+        
+        String readData;
+        try(BufferedReader reader 
+                = new BufferedReader(new FileReader("MemoryData.txt"))){
+            
+            readData = reader.readLine();
+            reader.close();
+            System.out.println("Data read from file successfully.");
+            return readData;
+            
+        } catch (IOException e) {
+            System.out.println("An error occurred while reading from file.");
+            return null;
+        }
     }
 }

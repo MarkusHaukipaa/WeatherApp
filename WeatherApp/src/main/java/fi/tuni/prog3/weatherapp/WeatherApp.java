@@ -8,7 +8,10 @@ import javafx.scene.image.ImageView;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 
 import javafx.application.Application;
@@ -31,9 +34,9 @@ public class WeatherApp extends Application {
     private double latitude;
     private double longitude;
     private String weatherDescription;
-    private String dataToSave = "Something";
-
-    private ArrayList<ImageView> forecastImageArray = new ArrayList<>();
+    
+    
+    private String readData;
     private String iconID;
 
     public int getCurrentTemp() {
@@ -65,6 +68,9 @@ public class WeatherApp extends Application {
         formatString();
         return weatherDescription;
     }
+//    public String[] getMemoryData(){
+//        return formattedMemory();
+//    }
 
     // Initialize App 
     @Override
@@ -76,7 +82,13 @@ public class WeatherApp extends Application {
         stage.setScene(scene);
         stage.setTitle("WeatherApp");
         stage.setResizable(false);
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> {saveToFile();}));
+        controller.downloadState();
+        Runtime.getRuntime().addShutdownHook(new Thread() {
+            @Override
+            public void run() {
+                controller.saveToFile();
+            }
+        });
         stage.show();
 
     }
@@ -84,7 +96,7 @@ public class WeatherApp extends Application {
     public static void main(String[] args) {
         launch();
     }
-
+    
     public void updateInfo(String locationName){
         
         String locationData = api.lookUpLocation(locationName);
@@ -123,17 +135,6 @@ public class WeatherApp extends Application {
         
     }
     
-    private void saveToFile(){
-        try(BufferedWriter writer = new BufferedWriter(new FileWriter
-        ((getClass().getResourceAsStream("MemoryData.txt")).toString()))){
-            writer.write("something to wWrire");
-            System.out.println("Data saved to file successfully.");
-            writer.close();
-        } catch (IOException e) {
-            System.out.println("An error occurred while saving data to file.");
-            e.printStackTrace();
-        }
-    }
     // Capitalize the first letters of weather string
     private void formatString() {
         String[] words = weatherDescription.split(" ");
