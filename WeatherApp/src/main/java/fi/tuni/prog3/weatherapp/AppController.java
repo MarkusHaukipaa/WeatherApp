@@ -139,16 +139,16 @@ public class AppController {
     private Label mainWindLabel;
 
     @FXML
-    private void search(ActionEvent event) {    
-        setMainWeatherWind();
+    private void search(ActionEvent event) {
         searchLocation = searchBar.getText().toLowerCase();
-        weatherApp.updateInfo(searchLocation);
+        
+        if (searchLocation!= null) {
+            weatherApp.updateInfo(searchLocation);
 
-        String name = weatherApp.getCityName();
-        String weatherDesc = weatherApp.getWeatherDescription();
+            String name = weatherApp.getCityName();
+            String weatherDesc = weatherApp.getWeatherDescription();
 
-        if (name!= null) {
-
+            setMainWeatherWind();
             searchBar.clear();
             locationLabel.setText(name);
             temperature = weatherApp.getCurrentTemp();
@@ -301,7 +301,6 @@ public class AppController {
       @FXML
     private void setForecastTemp(int tempMin, int tempMax,int i) {
         
-        System.out.println(tempMin);
         //change labels  
         switch (i) {
             case 0:

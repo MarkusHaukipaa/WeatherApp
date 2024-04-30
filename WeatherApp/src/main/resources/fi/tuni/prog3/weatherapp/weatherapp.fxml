@@ -100,7 +100,7 @@
                         <RowConstraints maxHeight="180.0" minHeight="10.0" prefHeight="22.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <ImageView fx:id="mainWeatherImage" fitHeight="70.0" fitWidth="117.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" />
+                        <ImageView fx:id="mainWeatherImage" fitHeight="45.0" fitWidth="62.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
                         <Label fx:id="temperatureLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="79.0" prefWidth="146.0" GridPane.columnIndex="2">
                            <font>
                               <Font size="48.0" />
