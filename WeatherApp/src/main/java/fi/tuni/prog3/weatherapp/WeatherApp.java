@@ -44,7 +44,9 @@ public class WeatherApp extends Application {
     public int getMaxTemp() {
         return api.getMaxTemp();
     }
-
+    public double getWindSpeed(){
+        return api.getWindSpeed();
+    }
     public String getCityName() {
         return cityName;
     }
@@ -52,10 +54,6 @@ public class WeatherApp extends Application {
         return iconID;
     }
 
-    public ArrayList<ImageView> getImageArray() {
-        return forecastImageArray;
-    }
-    
     public JsonArray getforecastInfo() {
         return forecastInfo;
     }

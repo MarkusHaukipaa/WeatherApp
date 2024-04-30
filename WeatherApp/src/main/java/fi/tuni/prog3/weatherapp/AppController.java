@@ -101,9 +101,16 @@ public class AppController {
 
     @FXML
     private Label forecastTime5;
+    
+    @FXML
+    private ImageView mainWeatherWind;
+
+    @FXML
+    private Label mainWindLabel;
 
     @FXML
     private void search(ActionEvent event) {    
+        setMainWeatherWind();
         searchLocation = searchBar.getText().toLowerCase();
         weatherApp.updateInfo(searchLocation);
 
@@ -119,6 +126,7 @@ public class AppController {
             currentWeatherLabel.setText("Current Weather:");
             minTempLabel.setText("Min: " + Integer.toString(weatherApp.getMinTemp()) + "°C");
             maxTempLabel.setText("Max: " + Integer.toString(weatherApp.getMaxTemp()) + "°C");
+            mainWindLabel.setText(Double.toString(weatherApp.getWindSpeed()) + " m/s");
             weatherLabel.setText(weatherDesc);
             forecastLabel.setText("24h Forecast");
             
@@ -137,6 +145,16 @@ public class AppController {
         mainWeatherImage.setImage(image);
         mainWeatherImage.setFitWidth(100);
         mainWeatherImage.setFitHeight(100);
+    }
+
+    @FXML
+    private void setMainWeatherWind(){
+        
+        Image image  = new Image (getClass().getResourceAsStream("wind.png"));
+        
+        mainWeatherWind.setImage(image);
+        mainWeatherWind.setFitWidth(50);
+        mainWeatherWind.setFitHeight(50);
     }
 
     private void updateImages() {

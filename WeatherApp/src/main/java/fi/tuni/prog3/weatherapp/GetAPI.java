@@ -17,6 +17,7 @@ public class GetAPI implements iAPI {
     private int tempCelsius;
     private int minTempCelsius;
     private int maxTempCelsius;
+    private double mainWindSpeed;
 
     public int getCurrentTemp() {
         return tempCelsius;
@@ -28,6 +29,10 @@ public class GetAPI implements iAPI {
 
     public int getMaxTemp() {
         return maxTempCelsius;
+    }
+    public double getWindSpeed(){
+         System.out.println(mainWindSpeed);
+        return mainWindSpeed;
     }
 
 
@@ -107,11 +112,13 @@ public class GetAPI implements iAPI {
             System.out.println(jsonObject);
 
             JsonObject weather = (JsonObject) jsonObject.get("weather").getAsJsonArray().get(0);
+            
             JsonObject main = jsonObject.get("main").getAsJsonObject();
             double temp = main.get("temp").getAsDouble();
             double minTemp = main.get("temp_min").getAsDouble();
             double maxTemp = main.get("temp_max").getAsDouble();
-
+            
+            double WindSpeed =  jsonObject.get("wind").getAsJsonObject().get("speed").getAsDouble();
             // Convert tmeperatures to celsius and store them to private variables
             temp = temp - 273.15;
             minTemp = minTemp - 273.15;
@@ -120,7 +127,9 @@ public class GetAPI implements iAPI {
             tempCelsius = (int) temp;
             minTempCelsius = (int) minTemp;
             maxTempCelsius = (int) maxTemp;
-
+            
+            mainWindSpeed = WindSpeed;
+            
             System.out.println(weather);
 
             return weather.toString();

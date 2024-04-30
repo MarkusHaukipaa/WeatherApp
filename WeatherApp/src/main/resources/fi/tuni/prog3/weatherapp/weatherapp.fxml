@@ -95,8 +95,9 @@
                      </columnConstraints>
                      <rowConstraints>
                         <RowConstraints maxHeight="175.0" minHeight="10.0" prefHeight="70.0" vgrow="SOMETIMES" />
-                        <RowConstraints maxHeight="180.0" minHeight="10.0" prefHeight="25.0" vgrow="SOMETIMES" />
-                        <RowConstraints maxHeight="180.0" minHeight="10.0" prefHeight="74.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="180.0" minHeight="10.0" prefHeight="41.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="180.0" minHeight="10.0" prefHeight="44.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="180.0" minHeight="10.0" prefHeight="22.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
                         <ImageView fx:id="mainWeatherImage" fitHeight="70.0" fitWidth="117.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" />
@@ -123,6 +124,8 @@
                               <Label fx:id="maxTempLabel" alignment="CENTER" prefHeight="17.0" prefWidth="93.0" GridPane.columnIndex="1" />
                            </children>
                         </GridPane>
+                        <ImageView fx:id="mainWeatherWind" fitHeight="28.0" fitWidth="51.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                        <Label fx:id="mainWindLabel" alignment="CENTER" prefHeight="27.0" prefWidth="49.0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
                      </children>
                   </GridPane>
                </children>
