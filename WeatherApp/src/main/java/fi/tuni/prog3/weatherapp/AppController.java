@@ -13,9 +13,12 @@ import java.net.URL;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
+import javafx.event.EventType;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javax.imageio.ImageIO;
@@ -26,6 +29,8 @@ public class AppController {
     private WeatherApp weatherApp = new WeatherApp();
     private String searchLocation;
     private int temperature;
+    private String currentCity;
+    private ArrayList<String> favorites = new ArrayList<>();
     
     @FXML
     private Label minTempLabel;
@@ -139,18 +144,26 @@ public class AppController {
     private Label mainWindLabel;
 
     @FXML
+    private MenuButton favouriteList;
+    
+    @FXML
     private void search(ActionEvent event) {
         searchLocation = searchBar.getText().toLowerCase();
         
         if (searchLocation!= null) {
+            
             weatherApp.updateInfo(searchLocation);
-
+                
             String name = weatherApp.getCityName();
+             if(name == null){
+                return;
+            }
+            currentCity = name;
             String weatherDesc = weatherApp.getWeatherDescription();
 
             setMainWeatherWind();
             searchBar.clear();
-            locationLabel.setText(name);
+            locationLabel.setText(currentCity);
             temperature = weatherApp.getCurrentTemp();
             temperatureLabel.setText(Integer.toString(temperature) + "°C" );
             currentWeatherLabel.setText("Current Weather:");
@@ -166,7 +179,49 @@ public class AppController {
             updateImages();
         }
     }
+     @FXML
+    private void searchFavorite(String favLocation) {
+        if (!favLocation.equals(currentCity)) {
+            
+            weatherApp.updateInfo(favLocation);
 
+            currentCity = weatherApp.getCityName();
+            
+            String weatherDesc = weatherApp.getWeatherDescription();
+
+            setMainWeatherWind();
+            searchBar.clear();
+            locationLabel.setText(currentCity);
+            temperature = weatherApp.getCurrentTemp();
+            temperatureLabel.setText(Integer.toString(temperature) + "°C" );
+            currentWeatherLabel.setText("Current Weather:");
+            minTempLabel.setText("Min: " + Integer.toString(weatherApp.getMinTemp()) + "°C");
+            maxTempLabel.setText("Max: " + Integer.toString(weatherApp.getMaxTemp()) + "°C");
+            mainWindLabel.setText(Double.toString(weatherApp.getWindSpeed()) + " m/s");
+            weatherLabel.setText(weatherDesc);
+            forecastLabel.setText("24h Forecast");
+            
+            
+            setMainWeatherImage(weatherApp.getIconID());         
+            weatherApp.updateForecast();
+            updateImages();
+        }
+    }
+    @FXML
+    private void addFavorite() {
+        
+        if(favorites.contains(currentCity) || currentCity == null){
+            return;
+        }
+        
+        String menuLocation = currentCity;
+        MenuItem menuItem = new MenuItem(menuLocation);
+        menuItem.setOnAction(event -> {searchFavorite(menuLocation);});
+        favouriteList.getItems().add(menuItem);
+        favorites.add(menuLocation);
+        
+    }
+  
     @FXML
     private void setMainWeatherImage(String id){
         
