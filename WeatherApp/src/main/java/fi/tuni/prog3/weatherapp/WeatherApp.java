@@ -8,6 +8,11 @@ import javafx.scene.image.ImageView;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -29,8 +34,9 @@ public class WeatherApp extends Application {
     private double latitude;
     private double longitude;
     private String weatherDescription;
-
-    private ArrayList<ImageView> forecastImageArray = new ArrayList<>();
+    
+    
+    private String readData;
     private String iconID;
 
     public int getCurrentTemp() {
@@ -44,7 +50,9 @@ public class WeatherApp extends Application {
     public int getMaxTemp() {
         return api.getMaxTemp();
     }
-
+    public double getWindSpeed(){
+        return api.getWindSpeed();
+    }
     public String getCityName() {
         return cityName;
     }
@@ -52,10 +60,6 @@ public class WeatherApp extends Application {
         return iconID;
     }
 
-    public ArrayList<ImageView> getImageArray() {
-        return forecastImageArray;
-    }
-    
     public JsonArray getforecastInfo() {
         return forecastInfo;
     }
@@ -64,6 +68,9 @@ public class WeatherApp extends Application {
         formatString();
         return weatherDescription;
     }
+//    public String[] getMemoryData(){
+//        return formattedMemory();
+//    }
 
     // Initialize App 
     @Override
@@ -75,6 +82,13 @@ public class WeatherApp extends Application {
         stage.setScene(scene);
         stage.setTitle("WeatherApp");
         stage.setResizable(false);
+        controller.downloadState();
+        Runtime.getRuntime().addShutdownHook(new Thread() {
+            @Override
+            public void run() {
+                controller.saveToFile();
+            }
+        });
         stage.show();
 
     }
@@ -82,7 +96,7 @@ public class WeatherApp extends Application {
     public static void main(String[] args) {
         launch();
     }
-
+    
     public void updateInfo(String locationName){
         
         String locationData = api.lookUpLocation(locationName);
@@ -120,7 +134,7 @@ public class WeatherApp extends Application {
         forecastInfo = forecastObject.get("list").getAsJsonArray();
         
     }
-
+    
     // Capitalize the first letters of weather string
     private void formatString() {
         String[] words = weatherDescription.split(" ");
