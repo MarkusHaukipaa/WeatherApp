@@ -28,20 +28,25 @@ import javafx.scene.image.Image;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
-
+/**
+ * Controller class responsible for managing the applications UI an interaction.
+ * Handles actions sich as searching for weather information, updating UI elements and
+ * managing favourite searches.
+ */
 public class AppController {
 
     private WeatherApp weatherApp = new WeatherApp();
-
     private String currentCity;
     private ArrayList<String> favorites = new ArrayList<>();
     
+    // Weather information labels
     @FXML
     private Label minTempLabel, maxTempLabel, weatherLabel, locationLabel, temperatureLabel, currentWeatherLabel,
             forecastLabel, forecastLabel1, forecastLabel2, forecastLabel3, forecastLabel4, forecastLabel5,
             forecastTime1, forecastTime2, forecastTime3, forecastTime4, forecastTime5, minTemp1, minTemp2,
             minTemp3, minTemp4, minTemp5, maxTemp1, maxTemp2, maxTemp3, maxTemp4, maxTemp5, mainWindLabel;
 
+    // ImageViews for weather icons
     @FXML
     private ImageView mainWeatherImage, forecastImage1, forecastImage2, forecastImage3, forecastImage4,
             forecastImage5, mainWeatherWind;
@@ -55,6 +60,10 @@ public class AppController {
     @FXML
     private MenuButton favouriteList;
     
+    /**
+     * Searches for weather information based on the location entered in the search bar.
+     * @param event The action event triggered by the search button.
+     */
     @FXML
     private void search(ActionEvent event) {
         String searchLocation = searchBar.getText().toLowerCase();
@@ -65,12 +74,20 @@ public class AppController {
         }
     }
 
+     /**
+     * Searches for weather information for a favorite location.
+     * @param favLocation The favorite location selected from the favorites list.
+     */
     @FXML
     private void searchFavorite(String favLocation) {
         if (!favLocation.equals(currentCity)) {
             updateWeatherInfo(favLocation);
         }
     }
+
+    /**
+     * Adds the current location as a favorite to the favorites list.
+     */
     @FXML
     private void addFavorite() {
         
@@ -85,6 +102,10 @@ public class AppController {
         favorites.add(menuLocation);
     }
 
+    /**
+     * Updates weather information based on the provided location.
+     * @param location The location for which weather information is to be updated.
+     */
     @FXML
     private void updateWeatherInfo(String location) {
         weatherApp.updateInfo(location);
@@ -102,6 +123,13 @@ public class AppController {
         updateImages();
     }
 
+    /**
+     * Helper method for setting the weather information labels.
+     * @param cityName name of the searched city.
+     * @param weatherDesc description of the current weather condition.
+     * @param temperature current temperature in Celsius.
+     */
+    @FXML
     private void setLabels(String cityName, String weatherDesc, int temperature) {
 
         locationLabel.setText(cityName);
@@ -117,7 +145,11 @@ public class AppController {
         forecastLabel.setText("15h Forecast");
         mainWindLabel.setText(weatherApp.getWindSpeed() + " m/s");
     }
-  
+    
+    /**
+     * Helper method for setting the custom icons describing the weather condition.
+     * @param id custom icon ID number.
+     */
     @FXML
     private void setMainWeatherImage(String id){
         
@@ -128,6 +160,9 @@ public class AppController {
         mainWeatherImage.setFitHeight(100);
     }
 
+    /**
+     * Helper method for setting a static wind indicator icon.
+     */
     @FXML
     private void setMainWeatherWind(){
         
@@ -138,6 +173,12 @@ public class AppController {
         mainWeatherWind.setFitHeight(50);
     }
 
+    /**
+     * Helper method for updating all the forecast icons. 
+     * Iterates through the obtained forecast info to 15 hours from current time.
+     * 
+     */
+    @FXML
     private void updateImages() {
 
         JsonArray forecastInfo = weatherApp.getforecastInfo();
@@ -145,26 +186,32 @@ public class AppController {
             String icon = forecastInfo.get(i).
                     getAsJsonObject().get("weather").getAsJsonArray().get(0)
                     .getAsJsonObject().get("icon").getAsString();
+                    setForecastImage(icon, i);
+
             String label = forecastInfo.get(i).
                     getAsJsonObject().get("weather").getAsJsonArray().get(0)
                     .getAsJsonObject().get("main").getAsString();
+                    setForecastLabel(label,i);
+
             String time = forecastInfo.get(i).
                     getAsJsonObject().get("dt_txt").getAsString().substring(11,16);
+                    setForecastTime(time, i);
             
             int tempMax = (int) (forecastInfo.get(i).
                     getAsJsonObject().get("main").getAsJsonObject().get("temp_max").getAsDouble()-273.15);
             
             int tempMin = (int) (forecastInfo.get(i).
                     getAsJsonObject().get("main").getAsJsonObject().get("temp_min").getAsDouble()-273.15);
-            
-            setForecastImage(icon, i);
-            setForecastLabel(label,i);
-            setForecastTime(time, i);
-            setForecastTemp(tempMin,tempMax, i);
+                    setForecastTemp(tempMin,tempMax, i);
         }
 
     }
 
+    /**
+     * Helper method for setting each forecast image.
+     * @param id weather status ID 
+     * @param i number of iteration.
+     */
     @FXML
     private void setForecastImage(String id, int i) {
         
@@ -192,36 +239,43 @@ public class AppController {
         }
 
     }
-
     
-    
-     @FXML
-    private void setForecastLabel(String lbl, int i) {
+    /**
+     * Helper method for setting each forecast label.
+     * @param label weather label.
+     * @param i number of iteration.
+     */
+    @FXML
+    private void setForecastLabel(String label, int i) {
         
         switch (i) {
             case 0:
-            forecastLabel1.setText(lbl);
+            forecastLabel1.setText(label);
             break;
 
             case 1:
-            forecastLabel2.setText(lbl);
+            forecastLabel2.setText(label);
             break;
 
             case 2:
-            forecastLabel3.setText(lbl);
+            forecastLabel3.setText(label);
             break;
 
             case 3:
-            forecastLabel4.setText(lbl);
+            forecastLabel4.setText(label);
             break;
 
             case 4:
-            forecastLabel5.setText(lbl);
+            forecastLabel5.setText(label);
             break;
         }
 
     }
-
+    /**
+     * Helper method for setting time for each corresponding forecast.
+     * @param time forecast time.
+     * @param i number of iteration.
+     */
     @FXML
     private void setForecastTime(String time, int i) {
         
@@ -248,6 +302,13 @@ public class AppController {
         }
 
     }
+
+    /**
+     * Helper method for setting minimum and maximum temperatures for each forecast.
+     * @param tempMin minimum temperature.
+     * @param tempMax maximum temperature.
+     * @param i number of iteration.
+     */
     @FXML
     private void setForecastTemp(int tempMin, int tempMax,int i) {
         
@@ -281,6 +342,9 @@ public class AppController {
 
     }
 
+    /**
+     *  Saves the list of favourite locations to a file.
+     */
     public void saveToFile(){
         favorites.add(currentCity);
         
@@ -302,6 +366,9 @@ public class AppController {
         }
     }
 
+    /**
+     * Loads the list of favorite locations from a file upon the program start.
+     */
     public void downloadState(){
         String data = readFromFile();
         if(data == null){
@@ -321,7 +388,10 @@ public class AppController {
         }
     }
 
-
+    /**
+     * Reads favorite locations from a file.
+     * @return A string containing the favorite locations read from the file.
+     */
     private String readFromFile(){
         
         String readData;

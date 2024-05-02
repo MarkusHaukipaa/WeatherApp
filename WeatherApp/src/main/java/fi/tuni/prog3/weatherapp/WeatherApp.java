@@ -24,6 +24,7 @@ import javafx.stage.Stage;
 
 /**
  * JavaFX Weather Application.
+ * This class represents the main application class for the weather app.
  */
 public class WeatherApp extends Application {
     
@@ -106,10 +107,19 @@ public class WeatherApp extends Application {
 
     }
 
+    
+    /**
+     * The main method, launches the application.
+     * @param args The command line arguments.
+     */
     public static void main(String[] args) {
         launch();
     }
-    
+
+    /**
+     * Updates weather information based on the provided location name.
+     * @param locationName The name of the city location.
+     */
     public void updateInfo(String locationName){
         
         String locationData = api.lookUpLocation(locationName);
@@ -138,6 +148,9 @@ public class WeatherApp extends Application {
             
     }
 
+    /**
+     * Updates the forecast information based on the current latitude and longitude.
+     */
     public void updateForecast() {
 
         JsonObject forecastObject = JsonParser.
@@ -147,7 +160,10 @@ public class WeatherApp extends Application {
         
     }
     
-    // Capitalize the first letters of weather string
+    /**
+     * Helper method for formatting weather description.
+     * Capitalizes the first letter of each word. 
+     */
     private void formatString() {
         String[] words = weatherDescription.split(" ");
         StringBuilder sb = new StringBuilder();
