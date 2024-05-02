@@ -32,22 +32,19 @@ import javax.swing.ImageIcon;
 public class AppController {
 
     private WeatherApp weatherApp = new WeatherApp();
-    private String searchLocation;
-    private int temperature;
+
     private String currentCity;
     private ArrayList<String> favorites = new ArrayList<>();
     
     @FXML
-    private Label minTempLabel;
+    private Label minTempLabel, maxTempLabel, weatherLabel, locationLabel, temperatureLabel, currentWeatherLabel,
+            forecastLabel, forecastLabel1, forecastLabel2, forecastLabel3, forecastLabel4, forecastLabel5,
+            forecastTime1, forecastTime2, forecastTime3, forecastTime4, forecastTime5, minTemp1, minTemp2,
+            minTemp3, minTemp4, minTemp5, maxTemp1, maxTemp2, maxTemp3, maxTemp4, maxTemp5, mainWindLabel;
 
     @FXML
-    private Label maxTempLabel;
-
-    @FXML
-    private Label weatherLabel;
-
-    @FXML
-    private Label locationLabel;
+    private ImageView mainWeatherImage, forecastImage1, forecastImage2, forecastImage3, forecastImage4,
+            forecastImage5, mainWeatherWind;
 
     @FXML
     private TextField searchBar;
@@ -56,160 +53,22 @@ public class AppController {
     private Button searchButton;
 
     @FXML
-    private ImageView mainWeatherImage;
-
-    @FXML
-    private Label temperatureLabel;
-
-    @FXML
-    private Label currentWeatherLabel;
-
-    @FXML
-    private Label forecastLabel;
-
-    @FXML
-    private ImageView forecastImage1;
-
-    @FXML
-    private ImageView forecastImage2;
-
-    @FXML
-    private ImageView forecastImage3;
-
-    @FXML
-    private ImageView forecastImage4;
-
-    @FXML
-    private ImageView forecastImage5;
-
-    @FXML
-    private Label forecastLabel1;
-
-    @FXML
-    private Label forecastLabel2;
-
-    @FXML
-    private Label forecastLabel3;
-
-    @FXML
-    private Label forecastLabel4;
-
-    @FXML
-    private Label forecastLabel5;
-    
-    @FXML
-    private Label forecastTime1;
-
-    @FXML
-    private Label forecastTime2;
-
-    @FXML
-    private Label forecastTime3;
-
-    @FXML
-    private Label forecastTime4;
-
-    @FXML
-    private Label forecastTime5;
-    
-    @FXML
-    private Label minTemp1;
-
-    @FXML
-    private Label minTemp2;
-
-    @FXML
-    private Label minTemp3;
-
-    @FXML
-    private Label minTemp4;
-
-    @FXML
-    private Label minTemp5;
-    
-    @FXML
-    private Label maxTemp1;
-
-    @FXML
-    private Label maxTemp2;
-
-    @FXML
-    private Label maxTemp3;
-
-    @FXML
-    private Label maxTemp4;
-
-    @FXML
-    private Label maxTemp5;
-    
-    @FXML
-    private ImageView mainWeatherWind;
-
-    @FXML
-    private Label mainWindLabel;
-
-    @FXML
     private MenuButton favouriteList;
     
     @FXML
-    
     private void search(ActionEvent event) {
-        searchLocation = searchBar.getText().toLowerCase();
+        String searchLocation = searchBar.getText().toLowerCase();
         
         if (searchLocation!= null) {
+            updateWeatherInfo(searchLocation);
             
-            weatherApp.updateInfo(searchLocation);
-                
-            String name = weatherApp.getCityName();
-             if(name == null){
-                return;
-            }
-            currentCity = name;
-            String weatherDesc = weatherApp.getWeatherDescription();
-
-            setMainWeatherWind();
-            searchBar.clear();
-            locationLabel.setText(currentCity);
-            temperature = weatherApp.getCurrentTemp();
-            temperatureLabel.setText(Integer.toString(temperature) + "°C" );
-            currentWeatherLabel.setText("Current Weather:");
-            minTempLabel.setText("Min: " + Integer.toString(weatherApp.getMinTemp()) + "°C");
-            maxTempLabel.setText("Max: " + Integer.toString(weatherApp.getMaxTemp()) + "°C");
-            mainWindLabel.setText(Double.toString(weatherApp.getWindSpeed()) + " m/s");
-            weatherLabel.setText(weatherDesc);
-            forecastLabel.setText("24h Forecast");
-            
-            
-            setMainWeatherImage(weatherApp.getIconID());         
-            updateImages();
         }
     }
-     @FXML
+
+    @FXML
     private void searchFavorite(String favLocation) {
         if (!favLocation.equals(currentCity)) {
-            
-            weatherApp.updateInfo(favLocation);
-
-            currentCity = weatherApp.getCityName();
-            
-            String weatherDesc = weatherApp.getWeatherDescription();
-
-            setMainWeatherWind();
-            searchBar.clear();
-            locationLabel.setText(currentCity);
-            temperature = weatherApp.getCurrentTemp();
-            temperatureLabel.setText(Integer.toString(temperature) + "°C" );
-            currentWeatherLabel.setText("Current Weather:");
-            minTempLabel.setText("Min: " + Integer.toString(weatherApp.getMinTemp()) + "°C");
-            maxTempLabel.setText("Max: " + Integer.toString(weatherApp.getMaxTemp()) + "°C");
-            mainWindLabel.setText(Double.toString(weatherApp.getWindSpeed()) + " m/s");
-            weatherLabel.setText(weatherDesc);
-            forecastLabel.setText("24h Forecast");
-            
-            
-            setMainWeatherImage(weatherApp.getIconID());         
-            weatherApp.updateForecast();
-            updateImages();
+            updateWeatherInfo(favLocation);
         }
     }
     @FXML
@@ -224,6 +83,39 @@ public class AppController {
         menuItem.setOnAction(event -> {searchFavorite(menuLocation);});
         favouriteList.getItems().add(menuItem);
         favorites.add(menuLocation);
+    }
+
+    @FXML
+    private void updateWeatherInfo(String location) {
+        weatherApp.updateInfo(location);
+        currentCity = weatherApp.getCityName();
+
+        if (currentCity == null) {
+            return;
+        }
+
+        setLabels(currentCity, weatherApp.getWeatherDescription(), weatherApp.getCurrentTemp());
+        setMainWeatherImage(weatherApp.getIconID());
+        setMainWeatherWind();
+        searchBar.clear();
+        weatherApp.updateForecast();
+        updateImages();
+    }
+
+    private void setLabels(String cityName, String weatherDesc, int temperature) {
+
+        locationLabel.setText(cityName);
+        currentWeatherLabel.setText("Current Weather:");
+        weatherLabel.setText(weatherDesc);
+
+        // Temperature labels
+        temperatureLabel.setText(Integer.toString(temperature) + "°C" );
+        minTempLabel.setText("Min: " + Integer.toString(weatherApp.getMinTemp()) + "°C");
+        maxTempLabel.setText("Max: " + Integer.toString(weatherApp.getMaxTemp()) + "°C");
+
+        // Forecast labels 
+        forecastLabel.setText("15h Forecast");
+        mainWindLabel.setText(weatherApp.getWindSpeed() + " m/s");
     }
   
     @FXML
@@ -280,7 +172,6 @@ public class AppController {
         switch (i) {
             case 0:
             forecastImage1.setImage(image);
-            
             break;
 
             case 1:
@@ -302,29 +193,14 @@ public class AppController {
 
     }
 
-    private void setLabels(String cityName, String weatherDesc, int temperature) {
-
-        locationLabel.setText(cityName);
-        currentWeatherLabel.setText("Current Weather:");
-        
-        weatherLabel.setText(weatherDesc);
-        // Temperature labels
-        temperatureLabel.setText(Integer.toString(temperature) + "°C" );
-        minTempLabel.setText("Min: " + Integer.toString(weatherApp.getMinTemp()) + "°C");
-        maxTempLabel.setText("Max: " + Integer.toString(weatherApp.getMaxTemp()) + "°C");
-
-        // Forecast labels 
-        forecastLabel.setText("24h Forecast");
-    }
+    
     
      @FXML
     private void setForecastLabel(String lbl, int i) {
         
-        
         switch (i) {
             case 0:
             forecastLabel1.setText(lbl);
-            
             break;
 
             case 1:
@@ -345,14 +221,13 @@ public class AppController {
         }
 
     }
-     @FXML
+
+    @FXML
     private void setForecastTime(String time, int i) {
         
-        //change labels  
         switch (i) {
             case 0:
             forecastTime1.setText(time);
-            
             break;
 
             case 1:
@@ -373,10 +248,9 @@ public class AppController {
         }
 
     }
-      @FXML
+    @FXML
     private void setForecastTemp(int tempMin, int tempMax,int i) {
         
-        //change labels  
         switch (i) {
             case 0:
             minTemp1.setText("Min: " + tempMin +"°C");
@@ -387,30 +261,26 @@ public class AppController {
                 
             minTemp2.setText("Min: " + tempMin +"°C");
             maxTemp2.setText("Max: " + tempMax +"°C");
-
             break;
 
             case 2:
             minTemp3.setText("Min: " + tempMin +"°C");
             maxTemp3.setText("Max: " + tempMax +"°C");
-
             break;
 
             case 3:
             minTemp4.setText("Min: " + tempMin +"°C");
             maxTemp4.setText("Max: " + tempMax +"°C");
-
-            
             break;
 
             case 4:
             minTemp5.setText("Min: " + tempMin +"°C");
             maxTemp5.setText("Max: " + tempMax +"°C");
-
             break;
         }
 
     }
+
     public void saveToFile(){
         favorites.add(currentCity);
         
@@ -431,22 +301,27 @@ public class AppController {
             System.out.println("An error occurred while saving data to file.");
         }
     }
+
     public void downloadState(){
         String data = readFromFile();
         if(data == null){
             return;
         }
+
         String[] memo = data.split(", ");
         searchFavorite(memo[memo.length-1]);
+
         for(int i = 0; i < memo.length-1;i++){
             String place = memo[i];
-             System.out.println(place);
+            System.out.println(place);
             MenuItem menuItem = new MenuItem(place);
             menuItem.setOnAction(event -> {searchFavorite(place);});
             favouriteList.getItems().add(menuItem);
             favorites.add(memo[i]);
         }
     }
+
+
     private String readFromFile(){
         
         String readData;

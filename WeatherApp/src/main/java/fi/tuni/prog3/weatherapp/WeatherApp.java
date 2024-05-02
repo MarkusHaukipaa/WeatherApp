@@ -34,28 +34,44 @@ public class WeatherApp extends Application {
     private double latitude;
     private double longitude;
     private String weatherDescription;
-    
-    
-    private String readData;
     private String iconID;
 
+    /**
+     * Get the current temperature.
+     * @return The current temperature.
+     */
     public int getCurrentTemp() {
         return api.getCurrentTemp();
     }
 
+     /**
+     * Get the minimum temperature.
+     * @return The minimum temperature.
+     */
     public int getMinTemp() {
         return api.getMinTemp();
     }
 
+     /**
+     * Get the maximum temperature.
+     * @return The maximum temperature.
+     */
     public int getMaxTemp() {
         return api.getMaxTemp();
     }
+
+    /**
+     * Get the wind speed.
+     * @return The wind speed.
+     */
     public double getWindSpeed(){
         return api.getWindSpeed();
     }
+
     public String getCityName() {
         return cityName;
     }
+    
     public String getIconID() {
         return iconID;
     }
@@ -68,9 +84,6 @@ public class WeatherApp extends Application {
         formatString();
         return weatherDescription;
     }
-//    public String[] getMemoryData(){
-//        return formattedMemory();
-//    }
 
     // Initialize App 
     @Override
@@ -122,7 +135,6 @@ public class WeatherApp extends Application {
         
         iconID = id.substring(1, id.length() - 1);
         weatherDescription = weatherObject.get("description").toString().replace("\"", "");
-        
             
     }
 
