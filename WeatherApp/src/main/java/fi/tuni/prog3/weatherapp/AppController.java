@@ -162,7 +162,7 @@ public class AppController {
         
         String timeOftheDay = icon.substring(2,3);
         String resource;
-        System.out.println(id);
+    
         if(id >= 502 && id <= 504 ){
             resource = "heavyRain" + timeOftheDay + ".png";
         }
@@ -197,7 +197,7 @@ public class AppController {
      */
     @FXML
     private void AddTimeLeap() {
-        if(TimeLeap < 15){
+        if(TimeLeap < 34){
             TimeLeap += 1;
             updateImages();
         }
