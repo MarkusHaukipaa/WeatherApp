@@ -46,7 +46,7 @@ public class AppController {
             forecastTime1, forecastTime2, forecastTime3, forecastTime4, forecastTime5, minTemp1, minTemp2,
             minTemp3, minTemp4, minTemp5, maxTemp1, maxTemp2, maxTemp3, maxTemp4, maxTemp5, mainWindLabel;
 
-    // ImageViews for weather icons
+    // ImageViews for weather and sicons
     @FXML
     private ImageView mainWeatherImage, forecastImage1, forecastImage2, forecastImage3, forecastImage4,
             forecastImage5, mainWeatherWind;
@@ -56,6 +56,9 @@ public class AppController {
 
     @FXML
     private Button searchButton;
+
+    @FXML
+    private ImageView searchIcon;
 
     @FXML
     private MenuButton favouriteList;
@@ -70,7 +73,6 @@ public class AppController {
         
         if (searchLocation!= null) {
             updateWeatherInfo(searchLocation);
-            
         }
     }
 
@@ -175,7 +177,7 @@ public class AppController {
 
     /**
      * Helper method for updating all the forecast icons. 
-     * Iterates through the obtained forecast info to 15 hours from current time.
+     * Iterates through the obtained forecast info to 15 hours from current weather.
      * 
      */
     @FXML
