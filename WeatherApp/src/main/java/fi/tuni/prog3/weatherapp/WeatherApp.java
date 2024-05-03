@@ -36,6 +36,7 @@ public class WeatherApp extends Application {
     private double longitude;
     private String weatherDescription;
     private String iconID;
+    private int weatherID;
 
     /**
      * Get the current temperature.
@@ -82,6 +83,13 @@ public class WeatherApp extends Application {
     */
     public String getIconID() {
         return iconID;
+    }
+     /**
+    * Get the ID of the type of weather
+    * @return ID.
+    */
+    public int getID() {
+        return weatherID;
     }
     /**
     * Get the forecast info in a JsonArray.
@@ -156,9 +164,11 @@ public class WeatherApp extends Application {
         JsonObject weatherObject = JsonParser.
                 parseString(api.getCurrentWeather(lat,lon)).getAsJsonObject();
 
-        String id = weatherObject.get("icon").toString();
+        String icon = weatherObject.get("icon").toString();
+        int id = weatherObject.get("id").getAsInt();
         
-        iconID = id.substring(1, id.length() - 1);
+        weatherID = id;
+        iconID = icon.substring(1, icon.length() - 1);
         weatherDescription = weatherObject.get("description").toString().replace("\"", "");
             
     }

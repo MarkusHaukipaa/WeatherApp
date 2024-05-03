@@ -123,7 +123,7 @@ public class AppController {
         }
         TimeLeap = 1;
         setLabels(currentCity, weatherApp.getWeatherDescription(), weatherApp.getCurrentTemp());
-        setMainWeatherImage(weatherApp.getIconID());
+        setMainWeatherImage(weatherApp.getIconID(),weatherApp.getID());
         setMainWeatherWind();
         searchBar.clear();
         weatherApp.updateForecast();
@@ -158,9 +158,20 @@ public class AppController {
      * @param id custom icon ID number.
      */
     @FXML
-    private void setMainWeatherImage(String id){
+    private void setMainWeatherImage(String icon,int id){
         
-        Image image  = new Image (getClass().getResourceAsStream(id + ".png"));
+        String timeOftheDay = icon.substring(2,3);
+        String resource;
+        System.out.println(id);
+        if(id >= 502 && id <= 504 ){
+            resource = "heavyRain" + timeOftheDay + ".png";
+        }
+        else if(id >= 601 && id <= 602 || id == 622 ){
+            resource = "snow" + ".png";
+        }
+        else{resource = icon + ".png";}
+        
+        Image image  = new Image (getClass().getResourceAsStream(resource));
         
         mainWeatherImage.setImage(image);
         mainWeatherImage.setFitWidth(100);
@@ -252,11 +263,11 @@ public class AppController {
         if(id >= 502 && id <= 504 ){
             resource = "heavyRain" + timeOftheDay + ".png";
         }
-        else if(true ){
+        else if(id >= 601 && id <= 602 || id == 622 ){
             resource = "snow" + ".png";
         }
         else{resource = icon + ".png";}
-        System.out.println(resource);
+        
         Image image  = new Image (getClass().getResourceAsStream(resource));
         
         
