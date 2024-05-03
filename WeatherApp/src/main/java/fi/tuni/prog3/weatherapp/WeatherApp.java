@@ -132,7 +132,6 @@ public class WeatherApp extends Application {
         String city = loc[0].replace("\"", "");
         double lat = Double.parseDouble(loc[1]);
         double lon = Double.parseDouble(loc[2]);
-        System.out.println(city);
 
         cityName = city;
         latitude = lat;

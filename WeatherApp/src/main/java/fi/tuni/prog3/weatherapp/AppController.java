@@ -364,7 +364,7 @@ public class AppController {
             writer.close();
             
         } catch (IOException e) {
-            System.out.println("An error occurred while saving data to file.");
+            System.out.println("The file was not saved correctly");
         }
     }
 
@@ -382,7 +382,6 @@ public class AppController {
 
         for(int i = 0; i < memo.length-1;i++){
             String place = memo[i];
-            System.out.println(place);
             MenuItem menuItem = new MenuItem(place);
             menuItem.setOnAction(event -> {searchFavorite(place);});
             favouriteList.getItems().add(menuItem);
@@ -406,7 +405,7 @@ public class AppController {
             return readData;
             
         } catch (IOException e) {
-            System.out.println("An error occurred while reading from file.");
+            System.out.println("You have not saved progress");
             return null;
         }
     }

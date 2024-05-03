@@ -100,8 +100,6 @@ public class GetAPI implements iAPI {
             JsonElement lat = jsonObject.get("lat");
             JsonElement lon = jsonObject.get("lon");
 
-            System.out.println(lat);
-            System.out.println(lon);
 
             return city + ":" + lat + ":" + lon;
 
@@ -159,8 +157,7 @@ public class GetAPI implements iAPI {
             minTempCelsius = (int) minTemp;
             maxTempCelsius = (int) maxTemp;
             mainWindSpeed = WindSpeed;
-
-            System.out.println(weather);
+            
             return weather.toString();
 
         } catch (IOException e) {
@@ -216,7 +213,7 @@ public class GetAPI implements iAPI {
                 return true;
 
             } else if (responseCode == 400) {
-                System.out.println("Bad request. This should not happen");
+                System.out.println("Bad request.");
                 return true;
             }
 
