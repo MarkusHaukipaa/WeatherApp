@@ -182,7 +182,7 @@ public class AppController {
 
     
     /**
-     * Adds time leap of the forecast. 
+     * Adds time leap to the forecast. 
      */
     @FXML
     private void AddTimeLeap() {
@@ -192,7 +192,7 @@ public class AppController {
         }
     }
     /**
-     * Remove time leap of the forecast. 
+     * Remove time leap from the forecast. 
      */
        @FXML
     private void RemoveTimeLeap() {
@@ -209,13 +209,18 @@ public class AppController {
     @FXML
     private void updateImages() {
 
-        JsonArray forecastInfo = weatherApp.getforecastInfo();;
+        JsonArray forecastInfo = weatherApp.getforecastInfo();
         for ( int i = 0; i <= 5; i++){
             String icon = forecastInfo.get(i+TimeLeap).
                     getAsJsonObject().get("weather").getAsJsonArray().get(0)
                     .getAsJsonObject().get("icon").getAsString();
-                    setForecastImage(icon, i);
-
+                   
+            int id = forecastInfo.get(i+TimeLeap).
+                    getAsJsonObject().get("weather").getAsJsonArray().get(0)
+                    .getAsJsonObject().get("id").getAsInt();
+            
+            setForecastImage(icon,id, i);
+            
             String label = forecastInfo.get(i+TimeLeap).
                     getAsJsonObject().get("weather").getAsJsonArray().get(0)
                     .getAsJsonObject().get("main").getAsString();
@@ -241,9 +246,20 @@ public class AppController {
      * @param i number of iteration.
      */
     @FXML
-    private void setForecastImage(String id, int i) {
+    private void setForecastImage(String icon,int id, int i) {
+        String timeOftheDay = icon.substring(2,3);
+        String resource;
+        if(id >= 502 && id <= 504 ){
+            resource = "heavyRain" + timeOftheDay + ".png";
+        }
+        else if(true ){
+            resource = "snow" + ".png";
+        }
+        else{resource = icon + ".png";}
+        System.out.println(resource);
+        Image image  = new Image (getClass().getResourceAsStream(resource));
         
-        Image image  = new Image (getClass().getResourceAsStream(id + ".png"));
+        
         switch (i) {
             case 0:
             forecastImage1.setImage(image);
