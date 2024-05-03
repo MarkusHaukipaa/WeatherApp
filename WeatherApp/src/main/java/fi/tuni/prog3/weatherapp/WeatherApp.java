@@ -69,24 +69,40 @@ public class WeatherApp extends Application {
         return api.getWindSpeed();
     }
 
+    /**
+     * Get the city Name.
+     * @return City name.
+     */
     public String getCityName() {
         return cityName;
     }
-    
+    /**
+    * Get the icon ID.
+    * @return icon ID.
+    */
     public String getIconID() {
         return iconID;
     }
-
+    /**
+    * Get the forecast info in a JsonArray.
+    * @return forecast info.
+    */
     public JsonArray getforecastInfo() {
         return forecastInfo;
     }
-
+    /**
+    * Get the weather description
+    * @return weather description.
+    */
     public String getWeatherDescription() {
         formatString();
         return weatherDescription;
     }
 
-    // Initialize App 
+    /**
+    * Initilize the app and the GUI and adds shutdown hook to save state.
+    * @param stage
+    */
     @Override
     public void start(Stage stage) throws IOException {
 

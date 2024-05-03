@@ -224,6 +224,7 @@
                         <ImageView fx:id="forecastImage3" fitHeight="66.0" fitWidth="79.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.rowIndex="1" />
                         <ImageView fx:id="forecastImage4" fitHeight="66.0" fitWidth="79.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.rowIndex="1" />
                         <ImageView fx:id="forecastImage5" fitHeight="66.0" fitWidth="79.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.rowIndex="1" />
+                        
                         <Label fx:id="forecastLabel4" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="109.0" GridPane.columnIndex="4">
                            <font>
                               <Font name="System Bold" size="14.0" />
@@ -239,6 +240,8 @@
                         <Label fx:id="maxTemp4" alignment="CENTER" prefHeight="27.0" prefWidth="70.0" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
                         <Label fx:id="minTemp5" alignment="CENTER" prefHeight="27.0" prefWidth="70.0" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="TOP" />
                         <Label fx:id="maxTemp5" alignment="CENTER" prefHeight="27.0" prefWidth="70.0" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
+                        <Button fx:id="BackTrackbutton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#RemoveTimeLeap" prefHeight="15.0" prefWidth="15.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <Button fx:id="ForwardTrackbutton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#AddTimeLeap" prefHeight="15.0" prefWidth="15.0" GridPane.columnIndex="6" GridPane.rowIndex="4" />
                      </children>
                   </GridPane>
                </children>

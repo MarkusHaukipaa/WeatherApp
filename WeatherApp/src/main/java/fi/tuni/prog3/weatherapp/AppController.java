@@ -38,7 +38,7 @@ public class AppController {
     private WeatherApp weatherApp = new WeatherApp();
     private String currentCity;
     private ArrayList<String> favorites = new ArrayList<>();
-    
+    int TimeLeap = 1;
     // Weather information labels
     @FXML
     private Label minTempLabel, maxTempLabel, weatherLabel, locationLabel, temperatureLabel, currentWeatherLabel,
@@ -62,6 +62,11 @@ public class AppController {
 
     @FXML
     private MenuButton favouriteList;
+    
+    @FXML
+    private Button BackTrackbutton;
+    @FXML
+    private Button ForwardTrackbutton;
     
     /**
      * Searches for weather information based on the location entered in the search bar.
@@ -116,7 +121,7 @@ public class AppController {
         if (currentCity == null) {
             return;
         }
-
+        TimeLeap = 1;
         setLabels(currentCity, weatherApp.getWeatherDescription(), weatherApp.getCurrentTemp());
         setMainWeatherImage(weatherApp.getIconID());
         setMainWeatherWind();
@@ -175,6 +180,27 @@ public class AppController {
         mainWeatherWind.setFitHeight(50);
     }
 
+    
+    /**
+     * Adds time leap of the forecast. 
+     */
+    @FXML
+    private void AddTimeLeap() {
+        if(TimeLeap < 15){
+            TimeLeap += 1;
+            updateImages();
+        }
+    }
+    /**
+     * Remove time leap of the forecast. 
+     */
+       @FXML
+    private void RemoveTimeLeap() {
+        if(TimeLeap > 1){
+            TimeLeap -= 1;
+            updateImages();
+        }
+    }
     /**
      * Helper method for updating all the forecast icons. 
      * Iterates through the obtained forecast info to 15 hours from current weather.
@@ -183,26 +209,26 @@ public class AppController {
     @FXML
     private void updateImages() {
 
-        JsonArray forecastInfo = weatherApp.getforecastInfo();
-        for ( int i = 0; i < 5; i++){
-            String icon = forecastInfo.get(i).
+        JsonArray forecastInfo = weatherApp.getforecastInfo();;
+        for ( int i = 0; i <= 5; i++){
+            String icon = forecastInfo.get(i+TimeLeap).
                     getAsJsonObject().get("weather").getAsJsonArray().get(0)
                     .getAsJsonObject().get("icon").getAsString();
                     setForecastImage(icon, i);
 
-            String label = forecastInfo.get(i).
+            String label = forecastInfo.get(i+TimeLeap).
                     getAsJsonObject().get("weather").getAsJsonArray().get(0)
                     .getAsJsonObject().get("main").getAsString();
                     setForecastLabel(label,i);
 
-            String time = forecastInfo.get(i).
+            String time = forecastInfo.get(i+TimeLeap).
                     getAsJsonObject().get("dt_txt").getAsString().substring(11,16);
                     setForecastTime(time, i);
             
-            int tempMax = (int) (forecastInfo.get(i).
+            int tempMax = (int) (forecastInfo.get(i+TimeLeap).
                     getAsJsonObject().get("main").getAsJsonObject().get("temp_max").getAsDouble()-273.15);
             
-            int tempMin = (int) (forecastInfo.get(i).
+            int tempMin = (int) (forecastInfo.get(i+TimeLeap).
                     getAsJsonObject().get("main").getAsJsonObject().get("temp_min").getAsDouble()-273.15);
                     setForecastTemp(tempMin,tempMax, i);
         }
